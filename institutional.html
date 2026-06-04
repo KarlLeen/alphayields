@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Institutional Access — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+.idash{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.idash-cell{background:var(--dark-3);padding:24px 26px}
+.idash-cell .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint)}
+.idash-cell .v{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.8vw,38px);letter-spacing:-.025em;margin-top:12px}
+.idash-cell .d{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--text-faint);margin-top:10px}
+.idash-rows{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.idash-row{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--text-dim)}
+.idash-row:last-child{border-bottom:none}
+.idash-row .g{color:var(--green)}
+@media(max-width:1080px){.idash{grid-template-columns:1fr 1fr}.idash-row{flex-direction:column;gap:6px}}
+</style>
+<style>
+.inst-rows{border-top:1px solid var(--line)}
+.inst-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);
+  padding:clamp(38px,5.5vh,60px) 0;border-bottom:1px solid var(--line);align-items:center}
+.inst-row h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.02em;line-height:1.05;
+  transition:transform .45s var(--ease)}
+.inst-row:hover h3{transform:translateX(10px)}
+.inst-row h3 small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--green);text-transform:uppercase;margin-bottom:16px}
+.inst-row p{font-size:15.5px;color:var(--text-dim);line-height:1.7;max-width:52ch}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('Institutional')</script>
+
+<header class="phero">
+  <div class="wrap">
+    <span class="eyebrow rv in">Institutional Access</span>
+    <h1 class="rv in" style="transition-delay:.1s">The desk-grade <em>tier.</em></h1>
+    <p class="lede rv in" style="transition-delay:.2s">For allocators, funds, and treasuries deploying at size. Direct access to the verification team, the full evidence layer, and infrastructure built for mandates.</p>
+    <div class="phero-meta rv in" style="transition-delay:.3s">
+      <span>INSTITUTIONAL CLIENTS <b>60+</b></span>
+      <span>VERIFIED TVL TRACKED <b>$41.2B</b></span>
+      <span>SLA <b>99.99%</b></span>
+    </div>
+  </div>
+</header>
+
+<section class="sec" style="padding-top:clamp(70px,9vh,110px);padding-bottom:0">
+  <div class="wrap">
+    <div class="term rv in" style="transition-delay:.4s">
+      <div class="term-bar">
+        <div class="l">ALPHAYIELDS <b>INSTITUTIONAL</b> — PORTFOLIO SURVEILLANCE</div>
+        <div class="term-live"><i></i> LIVE · MANDATE-WEIGHTED</div>
+      </div>
+      <div style="padding:clamp(24px,3.5vw,44px)">
+        <div class="idash">
+          <div class="idash-cell"><div class="k">Mandate Exposure</div><div class="v">$284.6M</div><div class="d">ACROSS 11 VERIFIED MARKETS</div></div>
+          <div class="idash-cell"><div class="k">Weighted Trust Score</div><div class="v" style="color:var(--green)">92.4</div><div class="d">MANDATE WEIGHTS · COUNTERPARTY 35%</div></div>
+          <div class="idash-cell"><div class="k">Blended Net APY</div><div class="v">7.2%</div><div class="d">REALIZED · TRAILING 30D</div></div>
+          <div class="idash-cell"><div class="k">Open Flags</div><div class="v" style="color:var(--green)">0</div><div class="d">LAST ANOMALY · 22 DAYS AGO</div></div>
+        </div>
+        <div class="idash-rows">
+          <div class="idash-row"><span>SHARED DEPENDENCY — CHAINLINK ETH/USD</span><span class="g">4 POSITIONS · $96M · BOUNDED</span></div>
+          <div class="idash-row"><span>ATTESTATION FRESHNESS — ALL RWA POSITIONS</span><span class="g">CURRENT · NEXT CYCLE 6H</span></div>
+          <div class="idash-row"><span>EMISSION CLIFF DETECTION</span><span class="g">NONE WITHIN 90 DAYS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:clamp(70px,9vh,110px)">
+  <div class="wrap">
+    <div class="inst-rows rv">
+      <div class="inst-row">
+        <h3><small>01 — Enterprise</small>Institutional Dashboard</h3>
+        <p>Mandate-weighted scoring, portfolio-level surveillance, and exposure mapping across every dependency your positions share. Built for investment committees, not retail tabs.</p>
+      </div>
+      <div class="inst-row">
+        <h3><small>02 — Intelligence</small>Research Access</h3>
+        <p>Every report at publication, analyst calls each quarter, and the right to commission private protocol reviews against the public methodology.</p>
+      </div>
+      <div class="inst-row">
+        <h3><small>03 — Infrastructure</small>Custom Integrations</h3>
+        <p>Dedicated data feeds into your risk stack — Snowflake, internal ledgers, OMS. Custom epochs, custom dimensions, same evidence standard.</p>
+      </div>
+      <div class="inst-row">
+        <h3><small>04 — Coverage</small>Dedicated Support</h3>
+        <p>A named verification engineer, 24/7 escalation, and direct access to the analysts behind every score you rely on.</p>
+      </div>
+      <div class="inst-row">
+        <h3><small>05 — Partnership</small>Protocol Partnerships</h3>
+        <p>For protocols seeking verification: evidence onboarding, attestation pipelines, and continuous listing — under the same rules as everyone else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="wrap sec">
+    <div class="two-col">
+      <div class="rv">
+        <span class="eyebrow ink" style="margin-bottom:28px;display:inline-flex">Request Access</span>
+        <h2 class="h2 on-paper" style="font-size:clamp(36px,4.6vw,64px);margin-bottom:26px">Talk to the <em>desk.</em></h2>
+        <p class="lede on-paper" style="font-size:17px;max-width:40ch">Tell us about your mandate. A verification engineer — not a sales sequence — replies within one business day.</p>
+      </div>
+      <div class="rv rv-d2">
+        <form class="iform" onsubmit="return false" style="border-color:var(--line-ink)">
+          <div class="frow" style="border-color:var(--line-ink)"><label style="color:var(--ink-faint)">Organization</label><input style="color:var(--ink-strong)" placeholder="Fund / protocol / treasury name"></div>
+          <div class="frow" style="border-color:var(--line-ink)"><label style="color:var(--ink-faint)">Work email</label><input style="color:var(--ink-strong)" type="email" placeholder="you@firm.com"></div>
+          <div class="frow" style="border-color:var(--line-ink)"><label style="color:var(--ink-faint)">Mandate size</label>
+            <select style="color:var(--ink-dim)"><option>&lt; $10M</option><option>$10M – $100M</option><option>$100M – $1B</option><option>&gt; $1B</option></select></div>
+          <div class="frow" style="border-color:var(--line-ink)"><label style="color:var(--ink-faint)">Requirements</label><textarea style="color:var(--ink-strong)" placeholder="What do you need verified, monitored, or integrated?"></textarea></div>
+          <div style="padding-top:30px"><button class="btn btn-ink btn-lg">Request access <span class="arr">→</span></button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+</body>
+</html>

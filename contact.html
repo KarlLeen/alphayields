@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ch>a{background:var(--ink);padding:38px 32px;transition:background .35s;position:relative;overflow:hidden;display:block}
+.ch>a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green);
+  transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.ch>a:hover{background:var(--dark-2)}
+.ch>a:hover::after{transform:scaleX(1)}
+.ch h3{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.015em;margin-bottom:12px}
+.ch p{font-size:13.5px;color:var(--text-dim);line-height:1.65;margin-bottom:24px}
+.ch .m{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--green)}
+.csent{border:1px solid var(--green-22);background:var(--green-06);border-radius:14px;padding:22px 26px;
+  font-size:14.5px;color:var(--text);display:none}
+@media(max-width:1080px){.ch{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('')</script>
+
+<header class="phero">
+  <div class="wrap">
+    <span class="eyebrow rv in">Contact</span>
+    <h1 class="rv in" style="transition-delay:.1s">Talk to <em>AlphaYields.</em></h1>
+    <p class="lede rv in" style="transition-delay:.2s">Verification requests, institutional mandates, research, press, and security disclosures — routed to the right team, answered within one business day.</p>
+  </div>
+</header>
+
+<section class="sec" style="padding-top:clamp(60px,8vh,90px)">
+  <div class="wrap">
+    <div class="ch rv">
+      <a href="institutional.html">
+        <h3>Institutional desk</h3>
+        <p>Mandates, enterprise dashboards, custom feeds, and dedicated support. A verification engineer replies — not a sales sequence.</p>
+        <span class="m">desk@alphayields.xyz →</span>
+      </a>
+      <a href="security.html#contact">
+        <h3>Security</h3>
+        <p>Vulnerability disclosures and bounty submissions. PGP key on the trust center. Critical issues triaged within hours.</p>
+        <span class="m">security@alphayields.xyz →</span>
+      </a>
+      <a href="research.html">
+        <h3>Research &amp; press</h3>
+        <p>Report access, data citations, methodology questions, and media inquiries about verified-yield coverage.</p>
+        <span class="m">research@alphayields.xyz →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="two-col">
+      <div class="rv">
+        <span class="eyebrow" style="margin-bottom:26px;display:inline-flex">Direct message</span>
+        <h2 class="h2" style="font-size:clamp(34px,4.2vw,56px);margin-bottom:26px">One form. Right <em>team.</em></h2>
+        <p class="lede" style="font-size:17px;max-width:40ch">Protocols seeking verification: include your market contracts. Everything routes to the team that can actually answer.</p>
+      </div>
+      <div class="rv rv-d2">
+        <form class="iform" id="cf">
+          <div class="frow"><label>Name</label><input required placeholder="Your name"></div>
+          <div class="frow"><label>Email</label><input required type="email" placeholder="you@firm.com"></div>
+          <div class="frow"><label>Topic</label>
+            <select><option>Verification request</option><option>Institutional access</option><option>Developer / API</option><option>Research</option><option>Press</option><option>Other</option></select></div>
+          <div class="frow"><label>Message</label><textarea required placeholder="What can we help with?"></textarea></div>
+          <div style="padding-top:30px;display:flex;gap:16px;align-items:center">
+            <button class="btn btn-primary btn-lg" type="submit">Send message <span class="arr">→</span></button>
+          </div>
+          <div class="csent" id="csent" style="margin-top:24px">Message received. Expect a reply within one business day — faster for security disclosures.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+document.getElementById('cf').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('csent').style.display='block';
+  e.target.querySelector('button[type="submit"]').textContent='Sent ✓';
+});
+</script>
+</body>
+</html>

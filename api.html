@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Reference — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('Developers')</script>
+
+<header class="phero" style="padding-bottom:clamp(48px,6vh,72px)">
+  <div class="wrap">
+    <span class="eyebrow rv in">Reference</span>
+    <h1 class="rv in" style="transition-delay:.1s;font-size:clamp(44px,6vw,88px)">API Reference</h1>
+    <p class="lede rv in" style="transition-delay:.2s">REST and WebSocket. Versioned, predictable, evidence-attached. Base URL: <span style="font-family:var(--mono);font-size:15px;color:var(--green)">https://api.alphayields.xyz/v1</span></p>
+    <div class="phero-meta rv in" style="transition-delay:.3s">
+      <span>API VERSION <b>v1</b></span>
+      <span>METHODOLOGY <b>v3.2</b></span>
+      <span>UPTIME <b>99.98%</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="doc">
+    <aside class="doc-side">
+      <h5>Core</h5>
+      <a href="#auth" class="on">Authentication</a>
+      <a href="#endpoints">Endpoints</a>
+      <a href="#schemas">Schemas</a>
+      <h5>Usage</h5>
+      <a href="#examples">Examples</a>
+      <a href="#sdks">SDK Documentation</a>
+      <a href="#limits">Rate Limits</a>
+    </aside>
+
+    <div class="doc-body">
+      <section class="doc-sec" id="auth">
+        <span class="doc-num">REFERENCE 01</span>
+        <h2>Authentication</h2>
+        <p>Every request requires a bearer token. Keys are issued in the <a href="developers.html" style="color:var(--green)">developer portal</a>, scoped to <b>read</b>, <b>stream</b>, or <b>webhook-manage</b>, and rotatable with overlapping validity windows.</p>
+        <div class="code"><div class="code-bar"><span>AUTHENTICATED REQUEST</span><span class="lang">cURL</span></div>
+<pre>curl https://api.alphayields.xyz/v1/markets \
+  -H <span class="s">"Authorization: Bearer ak_live_…"</span></pre></div>
+        <div class="callout"><b>Key safety</b>Live keys grant read access to your tier's full data scope. Never ship them in client-side code — use the widget tokens for embeds.</div>
+      </section>
+
+      <section class="doc-sec" id="endpoints">
+        <span class="doc-num">REFERENCE 02</span>
+        <h2>Endpoints</h2>
+        <p>Click any endpoint to inspect its request and response.</p>
+        <h3>Markets</h3>
+        <div>
+          <div class="ep epx" data-x="0"><span class="verb get">GET</span><code>/markets</code><span>List verified markets, filterable</span></div>
+          <div class="ep epx" data-x="1"><span class="verb get">GET</span><code>/markets/{id}</code><span>Single market detail</span></div>
+          <div class="ep epx" data-x="2"><span class="verb get">GET</span><code>/markets/{id}/history</code><span>Score &amp; APY by epoch</span></div>
+          <div class="ep epx" data-x="3"><span class="verb get">GET</span><code>/markets/{id}/evidence</code><span>Current evidence trail</span></div>
+        </div>
+        <h3>Scores &amp; methodology</h3>
+        <div>
+          <div class="ep epx" data-x="4"><span class="verb get">GET</span><code>/scores/{id}</code><span>Composite + component scores</span></div>
+          <div class="ep epx" data-x="5"><span class="verb post">POST</span><code>/scores/{id}/recompute</code><span>Mandate-weighted recomputation</span></div>
+          <div class="ep epx" data-x="6"><span class="verb get">GET</span><code>/methodology</code><span>Current version &amp; weights</span></div>
+          <div class="ep epx" data-x="7"><span class="verb get">GET</span><code>/methodology/versions</code><span>Full version history</span></div>
+        </div>
+        <h3>Surveillance</h3>
+        <div>
+          <div class="ep epx" data-x="8"><span class="verb get">GET</span><code>/anomalies</code><span>Flags, filterable by market/epoch</span></div>
+          <div class="ep epx" data-x="9"><span class="verb post">POST</span><code>/webhooks</code><span>Create surveillance subscription</span></div>
+          <div class="ep epx" data-x="10"><span class="verb get">GET</span><code>/disputes</code><span>Open &amp; resolved disputes</span></div>
+          <div class="ep epx" data-x="11"><span class="verb post">POST</span><code>/disputes</code><span>File a dispute</span></div>
+        </div>
+        <div class="xplorer" id="xp" style="display:none">
+          <div class="code" style="margin:22px 0 0">
+            <div class="code-bar"><span id="xpTitle">REQUEST</span><span class="lang">cURL</span></div>
+            <pre id="xpReq"></pre>
+          </div>
+          <div class="code" style="margin:14px 0 0">
+            <div class="code-bar"><span id="xpStatus">RESPONSE · 200 OK</span><span class="lang">JSON</span></div>
+            <pre id="xpRes"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="schemas">
+        <span class="doc-num">REFERENCE 03</span>
+        <h2>Schemas</h2>
+        <h3>Market object</h3>
+        <div class="code"><div class="code-bar"><span>SCHEMA</span><span class="lang">JSON</span></div>
+<pre>{
+  <span class="p">"id"</span>:          <span class="s">"susde-staking"</span>,
+  <span class="p">"name"</span>:        <span class="s">"sUSDe Staking"</span>,
+  <span class="p">"protocol"</span>:    <span class="s">"ethena"</span>,
+  <span class="p">"chain"</span>:       <span class="s">"ethereum"</span>,
+  <span class="p">"category"</span>:    <span class="s">"stable"</span>,
+  <span class="p">"net_apy"</span>:     <span class="k">0.124</span>,
+  <span class="p">"tvl_usd"</span>:     <span class="k">3410000000</span>,
+  <span class="p">"score"</span>:       <span class="k">91</span>,
+  <span class="p">"band"</span>:        <span class="s">"institutional"</span>,
+  <span class="p">"status"</span>:      <span class="s">"verified"</span>,
+  <span class="p">"epoch"</span>:       <span class="k">48211</span>,
+  <span class="p">"evidence"</span>:    <span class="s">"ipfs://bafy…q2w"</span>,
+  <span class="p">"methodology"</span>: <span class="s">"v3.2"</span>
+}</pre></div>
+        <h3>Score object</h3>
+        <div class="code"><div class="code-bar"><span>SCHEMA</span><span class="lang">JSON</span></div>
+<pre>{
+  <span class="p">"market"</span>:    <span class="s">"susde-staking"</span>,
+  <span class="p">"composite"</span>: <span class="k">91</span>,
+  <span class="p">"components"</span>: {
+    <span class="p">"sustainability"</span>: <span class="k">88</span>,
+    <span class="p">"evidence"</span>:       <span class="k">96</span>,
+    <span class="p">"counterparty"</span>:   <span class="k">86</span>,
+    <span class="p">"history"</span>:        <span class="k">94</span>,
+    <span class="p">"transparency"</span>:   <span class="k">92</span>
+  },
+  <span class="p">"penalties"</span>: { <span class="p">"oracle"</span>: <span class="k">2</span>, <span class="p">"attestation"</span>: <span class="k">0</span>, <span class="p">"incident"</span>: <span class="k">0</span> }
+}</pre></div>
+      </section>
+
+      <section class="doc-sec" id="examples">
+        <span class="doc-num">REFERENCE 04</span>
+        <h2>Examples</h2>
+        <h3>Institutional-band stablecoin yield</h3>
+        <div class="code"><div class="code-bar"><span>REQUEST</span><span class="lang">cURL</span></div>
+<pre>curl <span class="s">"https://api.alphayields.xyz/v1/markets?category=stable&amp;minScore=90&amp;sort=net_apy"</span> \
+  -H <span class="s">"Authorization: Bearer $ALPHA_KEY"</span></pre></div>
+        <h3>Stream anomaly flags</h3>
+        <div class="code"><div class="code-bar"><span>WEBSOCKET</span><span class="lang">TypeScript</span></div>
+<pre><span class="k">const</span> <span class="n">ws</span> = alpha.surveillance.stream({ <span class="p">minScore</span>: <span class="k">75</span> });
+ws.<span class="n">on</span>(<span class="s">'anomaly.flagged'</span>, (e) =&gt; {
+  <span class="c">// median 14 min ahead of public disclosure</span>
+  notifyDesk(e.<span class="p">market</span>, e.<span class="p">detail</span>, e.<span class="p">evidence</span>);
+});</pre></div>
+      </section>
+
+      <section class="doc-sec" id="sdks">
+        <span class="doc-num">REFERENCE 05</span>
+        <h2>SDK Documentation</h2>
+        <table class="dtable">
+          <tr><th>SDK</th><th>Install</th><th>Covers</th><th>Docs</th></tr>
+          <tr><td>TypeScript</td><td class="m">npm i @alphayields/sdk</td><td>REST · WS · Webhook verify</td><td><a href="documentation.html" class="m g">Guide →</a></td></tr>
+          <tr><td>Python</td><td class="m">pip install alphayields</td><td>REST · WS · pandas adapters</td><td><a href="documentation.html" class="m g">Guide →</a></td></tr>
+          <tr><td>Rust</td><td class="m">cargo add alphayields</td><td>REST · WS</td><td><a href="documentation.html" class="m g">Guide →</a></td></tr>
+          <tr><td>Go</td><td class="m">go get alphayields.xyz/go</td><td>REST · WS</td><td><a href="documentation.html" class="m g">Guide →</a></td></tr>
+        </table>
+        <p>All SDKs are generated from the same OpenAPI spec, version-pinned to the API, and ship typed evidence-trail parsers compatible with <span style="font-family:var(--mono);font-size:12.5px">alpha-verify</span>.</p>
+      </section>
+
+      <section class="doc-sec" id="limits" style="padding-bottom:0">
+        <span class="doc-num">REFERENCE 06</span>
+        <h2>Rate Limits</h2>
+        <table class="dtable">
+          <tr><th>Tier</th><th>Requests</th><th>Streaming</th><th>Webhooks</th><th>SLA</th></tr>
+          <tr><td>Free</td><td class="m">10K / mo</td><td class="m">—</td><td class="m">—</td><td class="m">—</td></tr>
+          <tr><td>Build</td><td class="m">1M / mo</td><td class="m g">Included</td><td class="m">10 endpoints</td><td class="m">—</td></tr>
+          <tr><td>Production</td><td class="m">25M / mo</td><td class="m g">Included</td><td class="m">Unlimited</td><td class="m g">99.9%</td></tr>
+          <tr><td>Institutional</td><td class="m">Custom</td><td class="m g">Dedicated</td><td class="m">Unlimited</td><td class="m g">99.99%</td></tr>
+        </table>
+        <p>Limits are returned on every response via <span style="font-family:var(--mono);font-size:12.5px">X-RateLimit-*</span> headers. Burst allowance is 10× the steady rate over any 60-second window.</p>
+        <p style="margin-top:32px"><a href="institutional.html" class="link-arrow">Need institutional throughput <span>→</span></a></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+const XP=[
+ ['/markets','curl "https://api.alphayields.xyz/v1/markets?status=verified&sort=score" \\\n  -H "Authorization: Bearer $ALPHA_KEY"',{data:[{market:'tbill-vault',net_apy:0.051,score:97},{market:'usdc-aave',net_apy:0.079,score:94}],epoch:48211,methodology:'v3.2'}],
+ ['/markets/{id}','curl https://api.alphayields.xyz/v1/markets/susde-staking \\\n  -H "Authorization: Bearer $ALPHA_KEY"',{id:'susde-staking',name:'sUSDe Staking',protocol:'ethena',chain:'ethereum',net_apy:0.124,tvl_usd:3410000000,score:91,band:'institutional',evidence:'ipfs://bafy…q2w'}],
+ ['/markets/{id}/history','curl "https://api.alphayields.xyz/v1/markets/susde-staking/history?epochs=3" \\\n  -H "Authorization: Bearer $ALPHA_KEY"',{market:'susde-staking',history:[{epoch:48211,net_apy:0.124,score:91},{epoch:48210,net_apy:0.126,score:91},{epoch:48209,net_apy:0.121,score:91}]}],
+ ['/markets/{id}/evidence','curl https://api.alphayields.xyz/v1/markets/susde-staking/evidence \\\n  -H "Authorization: Bearer $ALPHA_KEY"',{market:'susde-staking',trail:'ipfs://bafy…q2w',contracts:4,payout_days:365,attestation:'current',reproducible:true}],
+ ['/scores/{id}','curl https://api.alphayields.xyz/v1/scores/susde-staking \\\n  -H "Authorization: Bearer $ALPHA_KEY"',{market:'susde-staking',composite:91,components:{sustainability:88,evidence:96,counterparty:86,history:94,transparency:92},penalties:{oracle:2,attestation:0,incident:0}}],
+ ['/scores/{id}/recompute','curl -X POST https://api.alphayields.xyz/v1/scores/susde-staking/recompute \\\n  -H "Authorization: Bearer $ALPHA_KEY" \\\n  -d \'{"weights":{"counterparty":0.35,"sustainability":0.25}}\'',{market:'susde-staking',composite:89,basis:'custom-mandate',note:'public score unchanged'}],
+ ['/methodology','curl https://api.alphayields.xyz/v1/methodology',{version:'v3.2',effective:'2026-04-14',weights:{sustainability:0.30,evidence:0.25,counterparty:0.20,history:0.15,transparency:0.10}}],
+ ['/methodology/versions','curl https://api.alphayields.xyz/v1/methodology/versions',{versions:[{v:'v3.2',date:'2026-04-14'},{v:'v3.1',date:'2026-01-11'},{v:'v3.0',date:'2025-10-02'}]}],
+ ['/anomalies','curl "https://api.alphayields.xyz/v1/anomalies?status=open" \\\n  -H "Authorization: Bearer $ALPHA_KEY"',{data:[{market:'weth-covered-vault',detail:'apy_deviation_3sigma',epoch:48209,status:'open'}],open:3}],
+ ['/webhooks','curl -X POST https://api.alphayields.xyz/v1/webhooks \\\n  -H "Authorization: Bearer $ALPHA_KEY" \\\n  -d \'{"url":"https://desk.fund.com/hooks/alpha","events":["anomaly.flagged"]}\'',{id:'wh_8f2a',url:'https://desk.fund.com/hooks/alpha',events:['anomaly.flagged'],status:'active'}],
+ ['/disputes','curl https://api.alphayields.xyz/v1/disputes \\\n  -H "Authorization: Bearer $ALPHA_KEY"',{data:[{id:'dsp_0412',market:'gho-pool',claim:'sustainability_component',status:'review',filed:'2026-06-01'}]}],
+ ['/disputes (file)','curl -X POST https://api.alphayields.xyz/v1/disputes \\\n  -H "Authorization: Bearer $ALPHA_KEY" \\\n  -d \'{"market":"gho-pool","claim":"sustainability_component","evidence":"ipfs://bafy…x9k"}\'',{id:'dsp_0413',status:'filed',review_window:'5d',resolution_window:'2d'}]
+];
+function fmtJSON(o){return JSON.stringify(o,null,2)
+  .replace(/"([^"]+)":/g,'<span class="p">"$1"</span>:')
+  .replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>')
+  .replace(/: ([\d.]+)/g,': <span class="k">$1</span>');}
+document.querySelectorAll('.epx').forEach(e=>{
+  e.style.cursor='pointer';
+  e.onclick=()=>{
+    const x=XP[+e.dataset.x];
+    xp.style.display='block';
+    xpTitle.textContent='REQUEST — '+x[0];
+    xpReq.textContent=x[1];
+    xpRes.innerHTML=fmtJSON(x[2]);
+    xp.scrollIntoView({behavior:'smooth',block:'nearest'});
+    document.querySelectorAll('.epx').forEach(o=>o.style.background='');
+    e.style.background='rgba(166,237,69,.04)';
+  };
+});
+</script>
+</body>
+</html>

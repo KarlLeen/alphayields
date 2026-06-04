@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developers — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+.dev-hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(48px,6vw,110px);align-items:center}
+.sdk-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.sdk{background:var(--ink);padding:34px 30px;transition:background .35s;position:relative;overflow:hidden}
+.sdk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green);
+  transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.sdk:hover{background:var(--dark-2)}
+.sdk:hover::after{transform:scaleX(1)}
+.sdk b{font-size:16.5px;font-weight:600;display:block;letter-spacing:-.01em}
+.sdk small{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--text-faint);text-transform:uppercase;margin-top:8px;display:block}
+.sdk code{font-family:var(--mono);font-size:11.5px;color:var(--green);margin-top:20px;display:block}
+.feed-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.feed{background:var(--ink);padding:38px 32px;transition:background .35s}
+.feed:hover{background:var(--dark-2)}
+.feed h3{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.015em;margin-bottom:12px}
+.feed p{font-size:13.5px;color:var(--text-dim);line-height:1.65}
+.feed .m{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--green);text-transform:uppercase;margin-bottom:32px;display:block}
+.pg{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:22px;align-items:stretch}
+.pg-eps{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.012)}
+.pg-ep{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:17px 20px;
+  border-bottom:1px solid var(--line);transition:background .25s;font-family:var(--mono);font-size:12px;color:var(--text-dim)}
+.pg-ep:last-child{border-bottom:none}
+.pg-ep:hover{background:rgba(255,255,255,.02)}
+.pg-ep.on{background:var(--green-06);color:var(--text)}
+.pg-ep .verb{font-size:9.5px;letter-spacing:.1em;padding:4px 9px;border-radius:6px;min-width:44px;text-align:center;
+  color:var(--green);border:1px solid var(--green-22)}
+@media(max-width:1080px){.pg{grid-template-columns:1fr}}
+@media(max-width:1080px){.dev-hero{grid-template-columns:1fr}.sdk-row{grid-template-columns:1fr 1fr}.feed-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.sdk-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('Developers')</script>
+
+<header class="phero" style="padding-bottom:clamp(56px,7vh,84px)">
+  <div class="wrap dev-hero">
+    <div>
+      <span class="eyebrow rv in">Developers</span>
+      <h1 class="rv in" style="transition-delay:.1s;font-size:clamp(48px,6.5vw,92px)">Verified yield, in <em>one call.</em></h1>
+      <p class="lede rv in" style="transition-delay:.2s">Trust scores, net APYs, and evidence trails over a clean REST and WebSocket API. Free tier for builders. SLA tier for production.</p>
+      <div class="hero-ctas rv in" style="transition-delay:.3s;display:flex;gap:16px;margin-top:44px;flex-wrap:wrap">
+        <a href="api.html" class="btn btn-primary btn-lg">Get API Key <span class="arr">→</span></a>
+        <a href="documentation.html" class="btn btn-ghost btn-lg">Documentation</a>
+      </div>
+    </div>
+    <div class="rv in" style="transition-delay:.35s">
+      <div class="code" style="margin:0">
+        <div class="code-bar"><span>QUICK START</span><span class="lang">cURL</span></div>
+        <pre><span class="c"># Verified markets, sorted by trust score</span>
+curl https://api.alphayields.xyz/v1/markets \
+  -H <span class="s">"Authorization: Bearer $ALPHA_KEY"</span> \
+  -d <span class="s">"status=verified"</span> \
+  -d <span class="s">"sort=score"</span>
+
+<span class="c"># Response</span>
+{
+  <span class="p">"data"</span>: [{
+    <span class="p">"market"</span>:  <span class="s">"susde-staking"</span>,
+    <span class="p">"net_apy"</span>: <span class="k">0.124</span>,
+    <span class="p">"score"</span>:   <span class="k">91</span>,
+    <span class="p">"evidence"</span>:<span class="s">"ipfs://bafy…q2w"</span>
+  }],
+  <span class="p">"methodology"</span>: <span class="s">"v3.2"</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="band-grid wrap" style="padding:0">
+    <div class="band-cell rv"><div class="n"><span data-count="99.98" data-dec="2">0</span><i>%</i></div><div class="k">API uptime · 12 months</div></div>
+    <div class="band-cell rv rv-d1"><div class="n"><span data-count="38">0</span><i>ms</i></div><div class="k">p50 latency</div></div>
+    <div class="band-cell rv rv-d2"><div class="n" data-count="412">0</div><div class="k">Teams building on the API</div></div>
+    <div class="band-cell rv rv-d3"><div class="n"><span data-count="4">0</span><i>hr</i></div><div class="k">Score refresh epoch</div></div>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Data Feeds</span>
+      <h2 class="h2">Three feeds. One <em>standard.</em></h2>
+    </div>
+    <div class="feed-grid rv rv-d1">
+      <div class="feed"><span class="m">REST · WebSocket</span><h3>Markets</h3><p>Net APY, TVL, trust scores, and verification status for every listed market. 4-hour epochs, streaming deltas.</p></div>
+      <div class="feed"><span class="m">REST · IPFS</span><h3>Evidence</h3><p>Content-addressed evidence trails: source contracts, payout reconstructions, attestations. Reproduce any score locally.</p></div>
+      <div class="feed"><span class="m">WebSocket · Webhooks</span><h3>Surveillance</h3><p>Anomaly flags, deviation alerts, and dispute events the moment they're raised — median 14 minutes ahead of public disclosure.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Playground</span>
+      <h2 class="h2" style="font-size:clamp(36px,4.4vw,60px)">Try it <em>now.</em></h2>
+    </div>
+    <div class="pg rv rv-d1">
+      <div class="pg-left">
+        <div class="pg-eps" id="pgEps"></div>
+        <button class="btn btn-primary" id="pgRun" style="margin-top:24px;width:100%;justify-content:center">Send Request <span class="arr">→</span></button>
+      </div>
+      <div class="code" style="margin:0;display:flex;flex-direction:column">
+        <div class="code-bar"><span id="pgStatus">RESPONSE</span><span class="lang">JSON</span></div>
+        <pre id="pgOut" style="flex:1"><span class="c">// Select an endpoint and send a request</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">SDKs</span>
+      <h2 class="h2" style="font-size:clamp(36px,4.4vw,60px)">Typed, tested, <em>maintained.</em></h2>
+    </div>
+    <div class="sdk-row rv rv-d1">
+      <div class="sdk"><b>TypeScript</b><small>Node · Edge · Browser</small><code>npm i @alphayields/sdk</code></div>
+      <div class="sdk"><b>Python</b><small>3.9+</small><code>pip install alphayields</code></div>
+      <div class="sdk"><b>Rust</b><small>Tokio-native</small><code>cargo add alphayields</code></div>
+      <div class="sdk"><b>Go</b><small>1.21+</small><code>go get alphayields.xyz/go</code></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="two-col">
+      <div class="rv">
+        <span class="eyebrow" style="margin-bottom:26px;display:inline-flex">Widgets</span>
+        <h2 class="h2" style="font-size:clamp(34px,4vw,54px);margin-bottom:26px">Embed the <em>score.</em></h2>
+        <p class="lede" style="font-size:17px;max-width:42ch">Drop a live Trust Score badge or verified-market table into any product. The score stays live; the evidence link stays attached.</p>
+        <p style="margin-top:32px"><a href="documentation.html" class="link-arrow">Widget documentation <span>→</span></a></p>
+      </div>
+      <div class="rv rv-d2">
+        <div class="code" style="margin:0">
+          <div class="code-bar"><span>EMBED</span><span class="lang">HTML</span></div>
+          <pre>&lt;<span class="k">script</span> <span class="p">src</span>=<span class="s">"https://cdn.alphayields.xyz/widget.js"</span>&gt;&lt;/<span class="k">script</span>&gt;
+
+&lt;<span class="k">alpha-score</span>
+  <span class="p">market</span>=<span class="s">"susde-staking"</span>
+  <span class="p">theme</span>=<span class="s">"dark"</span>
+  <span class="p">evidence-link</span>&gt;
+&lt;/<span class="k">alpha-score</span>&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" style="padding-top:clamp(60px,8vh,100px)">
+  <div class="wrap rv">
+    <h2 class="display" style="font-size:clamp(44px,6vw,92px)">Build on <em>verified.</em></h2>
+    <p class="lede">Free tier: 10,000 requests a month. No card required.</p>
+    <div class="final-ctas">
+      <a href="api.html" class="btn btn-primary btn-lg">Get API Key <span class="arr">→</span></a>
+      <a href="api.html" class="btn btn-ghost btn-lg">API Reference</a>
+    </div>
+  </div>
+</section>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+const PGE=[
+ ['GET','/v1/markets',{data:[{market:'tbill-vault',net_apy:0.051,score:97,band:'institutional'},{market:'usdc-aave',net_apy:0.079,score:94,band:'institutional'},{market:'susde-staking',net_apy:0.124,score:91,band:'institutional'}],epoch:48211,methodology:'v3.2'}],
+ ['GET','/v1/markets/susde-staking',{id:'susde-staking',name:'sUSDe Staking',protocol:'ethena',chain:'ethereum',net_apy:0.124,tvl_usd:3410000000,score:91,band:'institutional',evidence:'ipfs://bafy…q2w'}],
+ ['GET','/v1/scores/susde-staking',{market:'susde-staking',composite:91,components:{sustainability:88,evidence:96,counterparty:86,history:94,transparency:92},penalties:{oracle:2,attestation:0,incident:0}}],
+ ['GET','/v1/anomalies',{data:[{type:'anomaly.flagged',market:'weth-covered-vault',detail:'apy_deviation_3sigma',epoch:48209,status:'open'}],open:3,window:'7d'}],
+ ['GET','/v1/methodology',{version:'v3.2',effective:'2026-04-14',weights:{sustainability:0.30,evidence:0.25,counterparty:0.20,history:0.15,transparency:0.10}}]
+];
+pgEps.innerHTML=PGE.map((e,i)=>`<button class="pg-ep${i===0?' on':''}" data-i="${i}"><span class="verb">${e[0]}</span>${e[1]}</button>`).join('');
+let pgi=0;
+document.querySelectorAll('.pg-ep').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.pg-ep').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');pgi=+b.dataset.i;
+});
+pgRun.onclick=()=>{
+  pgStatus.textContent='SENDING…';
+  pgOut.innerHTML='<span class="c">// …</span>';
+  setTimeout(()=>{
+    pgStatus.textContent='200 OK · 38ms';
+    const json=JSON.stringify(PGE[pgi][2],null,2)
+      .replace(/"([^"]+)":/g,'<span class="p">"$1"</span>:')
+      .replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>')
+      .replace(/: ([\d.]+)/g,': <span class="k">$1</span>');
+    pgOut.innerHTML=json;
+  },420);
+};
+</script>
+</body>
+</html>

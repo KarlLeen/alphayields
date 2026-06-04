@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+.sys-status{display:inline-flex;align-items:center;gap:11px;border:1px solid var(--green-22);background:var(--green-06);
+  border-radius:99px;padding:10px 20px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--green);text-transform:uppercase}
+.sys-status i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2.4s infinite}
+.inc{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:clamp(20px,3vw,48px);
+  padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.inc:first-of-type{border-top:1px solid var(--line)}
+.inc .d{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--text-faint)}
+.inc b{font-size:15.5px;font-weight:600;display:block;margin-bottom:6px}
+.inc p{font-size:14px;color:var(--text-dim);line-height:1.6;max-width:60ch}
+.inc .sev{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.inc .sev.res{color:var(--text-faint)}
+.bounty{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.bounty>div{background:var(--ink);padding:34px 30px}
+.bounty .amt{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em}
+.bounty .amt span{color:var(--green)}
+.bounty .lv{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin-top:14px}
+@media(max-width:1080px){.bounty{grid-template-columns:1fr 1fr}.inc{grid-template-columns:1fr;gap:8px}}
+@media(max-width:760px){.bounty{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('')</script>
+
+<header class="phero">
+  <div class="wrap">
+    <span class="eyebrow rv in">Trust Center</span>
+    <h1 class="rv in" style="transition-delay:.1s">Security</h1>
+    <p class="lede rv in" style="transition-delay:.2s">The integrity of the index depends on the integrity of the infrastructure behind it. Everything here is current, dated, and verifiable.</p>
+    <div class="rv in" style="transition-delay:.3s;margin-top:44px">
+      <span class="sys-status"><i></i> All systems operational · 99.98% · 90 days</span>
+    </div>
+  </div>
+</header>
+
+<section class="sec" style="padding-top:clamp(70px,9vh,110px)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Practices</span>
+      <h2 class="h2" style="font-size:clamp(36px,4.6vw,64px)">Defense in <em>depth.</em></h2>
+    </div>
+    <div class="rv rv-d1">
+      <div class="status-row"><span class="t">Independent audits</span>
+        <p>Verification pipeline and scoring engine audited quarterly. Smart contracts audited before every deployment. Reports published in full, including unresolved findings.</p>
+        <span class="st"><i></i>Q2 2026 Complete</span></div>
+      <div class="status-row"><span class="t">Data integrity</span>
+        <p>Evidence trails are content-addressed and anchored onchain at publication. Published scores cannot be silently edited; corrections are appended, never overwritten.</p>
+        <span class="st"><i></i>Continuous</span></div>
+      <div class="status-row"><span class="t">Infrastructure</span>
+        <p>Multi-region, multi-provider deployment. Indexers run against independent RPC sets and reconcile state before any number is published.</p>
+        <span class="st"><i></i>Active</span></div>
+      <div class="status-row"><span class="t">Access control</span>
+        <p>Hardware-key enforced SSO, least-privilege defaults, quarterly access reviews. No standing production access; all elevation is time-boxed and logged.</p>
+        <span class="st"><i></i>Enforced</span></div>
+      <div class="status-row"><span class="t">Monitoring</span>
+        <p>The same 24/7 surveillance applied to listed markets is applied to our own systems: anomaly detection on pipelines, feeds, and publication endpoints.</p>
+        <span class="st"><i></i>24/7</span></div>
+      <div class="status-row"><span class="t">Compliance</span>
+        <p>SOC 2 Type II attestation current. Annual penetration testing by an external firm. Data processing agreements available for institutional subscribers.</p>
+        <span class="st"><i></i>SOC 2 Type II</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:clamp(40px,6vh,64px)">
+      <span class="eyebrow">Audits</span>
+      <h2 class="h2" style="font-size:clamp(32px,4vw,54px)">The audit <em>record.</em></h2>
+    </div>
+    <div class="rv rv-d1">
+      <table class="dtable">
+        <tr><th>Scope</th><th>Firm</th><th>Date</th><th>Findings</th><th>Report</th></tr>
+        <tr><td>Scoring engine v3.2</td><td>Trail of Bits</td><td class="m">APR 2026</td><td class="m">2 low · resolved</td><td><a href="#" class="m g">PDF →</a></td></tr>
+        <tr><td>Evidence anchoring contracts</td><td>Zellic</td><td class="m">MAR 2026</td><td class="m">0 critical · 1 info</td><td><a href="#" class="m g">PDF →</a></td></tr>
+        <tr><td>Verification pipeline</td><td>Trail of Bits</td><td class="m">JAN 2026</td><td class="m">3 low · resolved</td><td><a href="#" class="m g">PDF →</a></td></tr>
+        <tr><td>Infrastructure pentest</td><td>Cure53</td><td class="m">NOV 2025</td><td class="m">1 medium · resolved</td><td><a href="#" class="m g">PDF →</a></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:clamp(40px,6vh,64px)">
+      <span class="eyebrow">Incident History</span>
+      <h2 class="h2" style="font-size:clamp(32px,4vw,54px)">Nothing <em>hidden.</em></h2>
+      <p class="lede" style="margin-top:22px;font-size:17px">Every incident affecting data accuracy or availability, permanently. Most recent first.</p>
+    </div>
+    <div class="rv rv-d1">
+      <div class="inc"><span class="d">MAR 03 2026</span><div><b>Delayed epoch on Arbitrum feed</b><p>RPC provider degradation delayed one scoring epoch by 41 minutes. No incorrect data published; affected markets flagged STALE during the window.</p></div><span class="sev res">Resolved · 41 min</span></div>
+      <div class="inc"><span class="d">DEC 18 2025</span><div><b>Widget CDN latency</b><p>Embed widgets served stale scores for up to 22 minutes in EU regions. API and platform unaffected.</p></div><span class="sev res">Resolved · 22 min</span></div>
+      <div class="inc"><span class="d">SEP 27 2025</span><div><b>Attestation parser regression</b><p>v3.0.2 misread one custodian's PDF format, delaying attestation freshness updates for 3 RWA markets by one epoch. Scores corrected and annotated.</p></div><span class="sev res">Resolved · 1 epoch</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="contact">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:clamp(40px,6vh,64px)">
+      <span class="eyebrow">Bug Bounty</span>
+      <h2 class="h2" style="font-size:clamp(32px,4vw,54px)">Break it, <em>get paid.</em></h2>
+    </div>
+    <div class="bounty rv rv-d1">
+      <div><div class="amt"><span>$250K</span></div><div class="lv">Critical · score manipulation</div></div>
+      <div><div class="amt">$50K</div><div class="lv">High · data integrity</div></div>
+      <div><div class="amt">$10K</div><div class="lv">Medium · availability</div></div>
+      <div><div class="amt">$1K</div><div class="lv">Low · best practice</div></div>
+    </div>
+    <p class="rv rv-d2" style="margin-top:36px"><a href="#" class="link-arrow">Disclosure policy &amp; PGP key <span>→</span></a><span style="font-family:var(--mono);font-size:11px;color:var(--text-faint);margin-left:28px;letter-spacing:.1em">security@alphayields.xyz</span></p>
+  </div>
+</section>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+</body>
+</html>

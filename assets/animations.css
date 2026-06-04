@@ -1,0 +1,10 @@
+/* ALPHAYIELDS — animations.css : reveal system, keyframes, motion */
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}.rv-d4{transition-delay:.42s}
+.line-mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.line-mask span{display:block;transform:translateY(112%);transition:transform 1.15s var(--ease-out)}
+.loaded .line-mask span{transform:none}
+.loaded .lm-2 span{transition-delay:.12s}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(166,237,69,.45)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(166,237,69,0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}.rv,.line-mask span{opacity:1;transform:none}}

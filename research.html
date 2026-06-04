@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+.flagship{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(48px,6vw,110px);align-items:center;
+  border:1px solid var(--line-ink);border-radius:24px;padding:clamp(36px,5vw,72px);
+  background:linear-gradient(160deg,rgba(166,237,69,.05),transparent 55%);transition:border-color .4s}
+.flagship:hover{border-color:rgba(123,200,50,.4)}
+.flagship h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,58px);letter-spacing:-.022em;line-height:1.04;margin:22px 0 20px;color:var(--ink-strong)}
+.flagship p{font-size:16px;color:var(--ink-dim);line-height:1.65;max-width:50ch;margin-bottom:34px}
+.fl-chart{border:1px solid var(--line-ink);border-radius:16px;background:#fff;overflow:hidden;position:relative;min-height:300px}
+.fl-chart svg{position:absolute;inset:0;width:100%;height:100%}
+.team-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.team-cell{background:var(--ink);padding:36px 30px;transition:background .35s}
+.team-cell:hover{background:var(--dark-2)}
+.team-cell b{font-size:16.5px;font-weight:600;display:block;letter-spacing:-.01em}
+.team-cell small{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--text-faint);text-transform:uppercase;margin-top:8px;display:block;line-height:1.8}
+.team-cell .focus{font-size:13.5px;color:var(--text-dim);margin-top:18px;line-height:1.6}
+@media(max-width:1080px){.flagship{grid-template-columns:1fr}.team-row{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.team-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('Research')</script>
+
+<header class="phero">
+  <div class="wrap">
+    <span class="eyebrow rv in">Research</span>
+    <h1 class="rv in" style="transition-delay:.1s">Market intelligence, <em>evidence first.</em></h1>
+    <p class="lede rv in" style="transition-delay:.2s">Reports, protocol reviews, and quarterly outlooks built on the same verification data that powers the platform. No sponsored coverage. No paid listings.</p>
+    <div class="phero-meta rv in" style="transition-delay:.3s">
+      <span>PUBLICATIONS <b>142</b></span>
+      <span>PROTOCOLS REVIEWED <b>87</b></span>
+      <span>CADENCE <b>WEEKLY</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- Flagship report on paper -->
+<section class="paper">
+  <div class="wrap sec" style="padding-top:clamp(90px,11vh,130px)">
+    <a href="#" class="flagship rv">
+      <div>
+        <span class="eyebrow ink">Flagship — State of Yield · Q2 2026</span>
+        <h3>The Realized Yield Gap</h3>
+        <p>Across 2,800 verified markets, advertised APY exceeded realized yield by a median 240bps. This report measures the gap by category, isolates its drivers, and ranks venues by delivery accuracy.</p>
+        <span class="link-arrow ink">Read the report <span>→</span></span>
+      </div>
+      <div class="fl-chart">
+        <svg viewBox="0 0 480 300" preserveAspectRatio="none">
+          <line x1="40" y1="250" x2="450" y2="250" stroke="rgba(16,17,19,.15)"/>
+          <line x1="40" y1="40" x2="40" y2="250" stroke="rgba(16,17,19,.15)"/>
+          <path d="M40,210 C100,200 140,206 190,192 C250,176 290,186 340,160 C390,136 420,144 450,118" fill="none" stroke="rgba(16,17,19,.28)" stroke-width="2" stroke-dasharray="5 6"/>
+          <path d="M40,228 C100,224 140,228 190,220 C250,212 290,218 340,206 C390,196 420,200 450,190" fill="none" stroke="#7BC832" stroke-width="2.5"/>
+          <text x="44" y="60" fill="rgba(16,17,19,.45)" font-size="10" font-family="monospace" letter-spacing="2">ADVERTISED VS REALIZED · 12M</text>
+          <text x="350" y="130" fill="rgba(16,17,19,.35)" font-size="10" font-family="monospace">ADVERTISED</text>
+          <text x="360" y="182" fill="#7BC832" font-size="10" font-family="monospace">REALIZED</text>
+        </svg>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Archive -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:clamp(40px,6vh,64px)">
+      <span class="eyebrow">Archive</span>
+      <h2 class="h2">The <em>record.</em></h2>
+    </div>
+    <div class="ftabs rv" id="resTabs" style="margin-bottom:8px">
+      <button class="on" data-t="all">All</button>
+      <button data-t="report">Reports</button>
+      <button data-t="review">Protocol Reviews</button>
+      <button data-t="outlook">Quarterly Outlooks</button>
+      <button data-t="note">Methodology Notes</button>
+    </div>
+    <div id="resList"></div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:clamp(40px,6vh,64px)">
+      <span class="eyebrow">Research Team</span>
+      <h2 class="h2" style="font-size:clamp(36px,4.4vw,60px)">Analysts with <em>skin in the method.</em></h2>
+    </div>
+    <div class="team-row rv rv-d1">
+      <div class="team-cell"><b>Verification Research</b><small>4 ANALYSTS</small><div class="focus">Evidence trails, payout reconstruction, attestation review.</div></div>
+      <div class="team-cell"><b>Risk &amp; Structure</b><small>3 ANALYSTS</small><div class="focus">Counterparty mapping, oracle dependencies, stress liquidity.</div></div>
+      <div class="team-cell"><b>Market Intelligence</b><small>3 ANALYSTS</small><div class="focus">Flows, incentive cycles, category outlooks.</div></div>
+      <div class="team-cell"><b>Protocol Review</b><small>4 ANALYSTS</small><div class="focus">Deep single-venue assessments against the scoring framework.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" style="padding-top:clamp(80px,10vh,120px)">
+  <div class="wrap rv">
+    <h2 class="display" style="font-size:clamp(44px,6vw,92px)">Read what the <em>data</em> reads.</h2>
+    <p class="lede">Institutional subscribers receive every report at publication.</p>
+    <div class="final-ctas">
+      <a href="institutional.html" class="btn btn-primary btn-lg">Institutional Access <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+const PUBS=[
+  ['report','State of Yield · Q2 2026','The Realized Yield Gap','Measuring the spread between advertised and delivered APY across 2,800 markets.','28 PAGES','MAY 2026'],
+  ['review','Protocol Review','Stablecoin Yield After the Incentive Era','What survives when emissions stop. Sustainability scoring across major stablecoin venues.','19 PAGES','APR 2026'],
+  ['note','Methodology Note','Trust Scores v3.2: What Changed','Reserve attestation weighting, oracle dependency penalties, and the new dispute window.','11 PAGES','APR 2026'],
+  ['outlook','Quarterly Outlook','Q2 2026: Where Verified Yield Concentrates','Category-level flow analysis across stablecoin, ETH, and RWA venues.','24 PAGES','APR 2026'],
+  ['review','Protocol Review','Ethena: A Year of sUSDe Under Surveillance','365 days of payout reconstruction, basis behavior, and reserve attestation history.','22 PAGES','MAR 2026'],
+  ['report','Market Intelligence','The Oracle Concentration Problem','41% of verified TVL depends on a single price feed. Mapping the exposure.','16 PAGES','MAR 2026'],
+  ['review','Protocol Review','RWA Vaults: Attestation Quality Ranked','Custodian proof freshness and reconciliation depth across 14 treasury products.','18 PAGES','FEB 2026'],
+  ['note','Methodology Note','Detecting Incentive Cliffs Before They Cut Yield','How emission-schedule parsing entered the sustainability score.','9 PAGES','JAN 2026'],
+  ['outlook','Quarterly Outlook','Q1 2026: The Post-Points Reset','Yield normalization after the points era, by chain and category.','26 PAGES','JAN 2026']
+];
+const TAGNAMES={report:'Report',review:'Protocol<br>Review',outlook:'Quarterly<br>Outlook',note:'Methodology<br>Note'};
+function renderPubs(f){
+  document.getElementById('resList').innerHTML='<div class="res-index" style="border-color:var(--line)">'+
+  PUBS.filter(p=>f==='all'||p[0]===f).map(p=>`
+    <a href="#" class="res-row dark">
+      <span class="tag">${p[1].includes('·')?p[1].replace(' · ','<br>'):TAGNAMES[p[0]]}</span>
+      <h3>${p[2]}<small>${p[3]}</small></h3>
+      <span class="meta">${p[4]}<br>${p[5]}<br><span class="go">→</span></span>
+    </a>`).join('')+'</div>';
+}
+renderPubs('all');
+document.querySelectorAll('#resTabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#resTabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');renderPubs(b.dataset.t);
+});
+</script>
+</body>
+</html>

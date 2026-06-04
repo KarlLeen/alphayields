@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+/* interactive pipeline */
+.pipe{margin:34px 0 10px}
+.pipe-track{height:3px;background:rgba(255,255,255,.07);border-radius:2px;position:relative;margin:0 6px}
+.pipe-track i{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:2px;width:0;transition:width .6s var(--ease)}
+.pipe-steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:-9px}
+.pipe-step{text-align:left;padding-top:0;cursor:pointer}
+.pipe-step i{display:block;width:15px;height:15px;border-radius:50%;background:var(--ink);
+  border:1px solid var(--line-strong);transition:.3s;margin-bottom:14px}
+.pipe-step.on i,.pipe-step.done i{border-color:var(--green);background:var(--green-06)}
+.pipe-step.on i{box-shadow:0 0 0 5px rgba(166,237,69,.12);background:var(--green)}
+.pipe-step b{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-faint);font-weight:400;transition:color .3s;display:block;padding-right:10px}
+.pipe-step.on b{color:var(--green)}
+.pipe-detail{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:22px 26px;
+  background:rgba(255,255,255,.012);min-height:96px}
+.pipe-detail b{font-size:15px;font-weight:600;display:block;margin-bottom:8px}
+.pipe-detail p{font-size:14px;color:var(--text-dim);line-height:1.65;margin:0;max-width:none}
+.pipe-detail small{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--green);text-transform:uppercase;display:block;margin-bottom:12px}
+/* weight visualization */
+.wviz{margin:34px 0 14px}
+.wviz-bar{display:flex;height:54px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.wviz-seg{position:relative;cursor:pointer;transition:filter .3s;display:flex;align-items:center;justify-content:center}
+.wviz-seg span{font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:500;letter-spacing:.04em}
+.wviz-seg:hover,.wviz-seg.on{filter:brightness(1.15)}
+.wviz-detail{margin-top:20px;font-size:14px;color:var(--text-dim);line-height:1.65;
+  border-left:2px solid var(--green);padding-left:18px;min-height:44px}
+.wviz-detail b{color:var(--text);font-weight:600}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('Methodology')</script>
+
+<header class="phero">
+  <div class="wrap">
+    <span class="eyebrow rv in">The Standard</span>
+    <h1 class="rv in" style="transition-delay:.1s">Methodology</h1>
+    <p class="lede rv in" style="transition-delay:.2s">How AlphaYields verifies, scores, and monitors onchain yield. Every rule public. Every version archived. Every score reproducible.</p>
+    <div class="phero-meta rv in" style="transition-delay:.3s">
+      <span>CURRENT VERSION <b>v3.2</b></span>
+      <span>EFFECTIVE <b>APR 14 2026</b></span>
+      <span>NEXT REVIEW <b>JUL 2026</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="doc">
+    <aside class="doc-side">
+      <h5>Framework</h5>
+      <a href="#verification">1. Verification Framework</a>
+      <a href="#scoring">2. Scoring Framework</a>
+      <a href="#risk">3. Risk Framework</a>
+      <a href="#evidence">4. Evidence Framework</a>
+      <h5>Process</h5>
+      <a href="#calculation">5. Trust Score Calculation</a>
+      <a href="#disputes">6. Dispute Process</a>
+      <h5>Record</h5>
+      <a href="#versions">7. Version History</a>
+      <a href="#changelog">8. Changelog</a>
+    </aside>
+
+    <div class="doc-body">
+      <section class="doc-sec" id="verification">
+        <span class="doc-num">SECTION 01</span>
+        <h2>Verification Framework</h2>
+        <p>A yield is <b>verified</b> when its advertised rate can be independently reproduced from onchain evidence. AlphaYields does not accept self-reported APYs, protocol marketing figures, or aggregator pass-through data as inputs.</p>
+
+        <div class="pipe" id="pipe">
+          <div class="pipe-track"><i id="pipeFill"></i></div>
+          <div class="pipe-steps" id="pipeSteps"></div>
+          <div class="pipe-detail" id="pipeDetail"></div>
+        </div>
+
+        <h3>Verification requirements</h3>
+        <ul>
+          <li><b>Source resolution.</b> Every yield-bearing position must resolve to identifiable smart contracts. Unresolvable sources are excluded from the index.</li>
+          <li><b>Payout reproduction.</b> Historical distributions are recomputed from chain state. A minimum of 90 days of payout history is required for listing; 365 days for a score above 90.</li>
+          <li><b>Reserve attestation.</b> Where yield depends on offchain collateral (RWA, custodial strategies), current third-party attestations must be on file and matched to onchain supply.</li>
+          <li><b>Rate decomposition.</b> Advertised APY is decomposed into base yield, incentive emissions, and fee drag. Only the reproducible component is published as Net APY.</li>
+        </ul>
+        <div class="callout"><b>Listing rule</b>A market that fails any verification requirement is not listed with a warning — it is not listed at all. The index contains only what can be proven.</div>
+      </section>
+
+      <section class="doc-sec" id="scoring">
+        <span class="doc-num">SECTION 02</span>
+        <h2>Scoring Framework</h2>
+        <p>Every verified market receives a <b>Trust Score</b> from 0–100. The score is not a rating of expected return. It measures how much of the advertised yield is supported by evidence, and how resilient that evidence is.</p>
+
+        <div class="wviz" id="wviz">
+          <div class="wviz-bar" id="wbar"></div>
+          <div class="wviz-detail" id="wdetail"></div>
+        </div>
+
+        <table class="dtable">
+          <tr><th>Component</th><th>Weight</th><th>Measures</th></tr>
+          <tr><td>Yield sustainability</td><td class="m g">30%</td><td>Share of yield from organic sources vs. emissions; decay trajectory over trailing 90 days.</td></tr>
+          <tr><td>Evidence depth</td><td class="m g">25%</td><td>Completeness and freshness of the evidence trail: contracts, payouts, attestations.</td></tr>
+          <tr><td>Counterparty risk</td><td class="m g">20%</td><td>Custodian, oracle, and bridge dependencies; concentration of admin keys.</td></tr>
+          <tr><td>Operational history</td><td class="m g">15%</td><td>Missed epochs, depegs, pauses, and parameter changes across the full record.</td></tr>
+          <tr><td>Transparency</td><td class="m g">10%</td><td>Public disclosures, audit cadence, responsiveness to verification requests.</td></tr>
+        </table>
+        <h3>Score bands</h3>
+        <table class="dtable">
+          <tr><th>Band</th><th>Range</th><th>Interpretation</th></tr>
+          <tr><td>Institutional</td><td class="m g">90–100</td><td>Fully reproducible, deep history, minimal dependency risk.</td></tr>
+          <tr><td>Verified</td><td class="m g">75–89</td><td>Reproducible with identified, bounded dependencies.</td></tr>
+          <tr><td>Watch</td><td class="m">60–74</td><td>Verifiable but with sustainability or concentration concerns.</td></tr>
+          <tr><td>Excluded</td><td class="m">&lt;60</td><td>Does not meet listing thresholds. Not published.</td></tr>
+        </table>
+      </section>
+
+      <section class="doc-sec" id="risk">
+        <span class="doc-num">SECTION 03</span>
+        <h2>Risk Framework</h2>
+        <p>Risk assessment is structural, not predictive. AlphaYields maps every dependency a yield relies on to keep paying, then measures the blast radius of each dependency failing.</p>
+        <ul>
+          <li><b>Smart contract risk.</b> Audit coverage, time-in-production, upgrade authority, and historical incident record of every contract in the yield path.</li>
+          <li><b>Counterparty risk.</b> Custodians, market makers, and offchain venues whose failure interrupts distributions.</li>
+          <li><b>Oracle risk.</b> Price-feed dependencies, update frequency, and manipulation cost at current liquidity.</li>
+          <li><b>Liquidity risk.</b> Exit depth under stress: how much can leave at less than 50bps of slippage within one epoch.</li>
+          <li><b>Sustainability risk.</b> Emission schedules and incentive cliffs that will mechanically reduce yield on known dates.</li>
+        </ul>
+        <p>Each dimension is published per-market alongside the composite score. Institutions can weight dimensions to their own mandate through the <a href="api.html" style="color:var(--green)">scoring API</a>.</p>
+      </section>
+
+      <section class="doc-sec" id="evidence">
+        <span class="doc-num">SECTION 04</span>
+        <h2>Evidence Framework</h2>
+        <p>Every claim AlphaYields publishes links to an <b>evidence trail</b>: the contracts, transactions, attestations, and computations behind the number. Trails are content-addressed and immutable once published.</p>
+        <ul>
+          <li><b>Reproducible.</b> Any party can re-run the verification from the published inputs and reach the same output.</li>
+          <li><b>Timestamped.</b> Evidence snapshots are anchored onchain at publication.</li>
+          <li><b>Disputable.</b> Any trail can be challenged through the dispute process below. Disputes and resolutions are part of the permanent record.</li>
+        </ul>
+        <div class="callout"><b>Open verification</b>The verification toolchain is source-available. Reproducing a Trust Score requires no privileged access — only the published evidence trail and the versioned methodology.</div>
+      </section>
+
+      <section class="doc-sec" id="calculation">
+        <span class="doc-num">SECTION 05</span>
+        <h2>Trust Score Calculation</h2>
+        <p>Scores are recomputed every epoch (4 hours) from fresh chain state. The composite is a weighted sum of component scores, each normalized 0–100, with penalties applied after composition.</p>
+        <div class="formula">
+<span class="c">// Composite score, methodology v3.2</span><br>
+score = <span class="g">0.30</span>·S<span class="c">sustain</span> + <span class="g">0.25</span>·S<span class="c">evidence</span> + <span class="g">0.20</span>·S<span class="c">counterparty</span> + <span class="g">0.15</span>·S<span class="c">history</span> + <span class="g">0.10</span>·S<span class="c">transparency</span><br>
+<span class="c">// Post-composition penalties</span><br>
+− <span class="g">P</span><span class="c">oracle</span> <span class="c">(0–8: single-oracle dependency)</span><br>
+− <span class="g">P</span><span class="c">attestation</span> <span class="c">(0–12: stale or missing reserve proof)</span><br>
+− <span class="g">P</span><span class="c">incident</span> <span class="c">(0–20: unresolved anomaly in trailing 30d)</span>
+        </div>
+        <p>Component definitions, normalization curves, and penalty triggers are specified in full in the versioned methodology document attached to each release.</p>
+      </section>
+
+      <section class="doc-sec" id="disputes">
+        <span class="doc-num">SECTION 06</span>
+        <h2>Dispute Process</h2>
+        <p>Any party — protocols, allocators, researchers — may dispute a published score or evidence trail.</p>
+        <table class="dtable">
+          <tr><th>Stage</th><th>Window</th><th>Action</th></tr>
+          <tr><td>Filing</td><td class="m">Open</td><td>Dispute submitted with the specific claim contested and supporting evidence.</td></tr>
+          <tr><td>Review</td><td class="m">5 days</td><td>Verification team re-runs the contested computation against the dispute evidence.</td></tr>
+          <tr><td>Resolution</td><td class="m">2 days</td><td>Score corrected, dispute rejected with reasoning, or escalated to governance.</td></tr>
+          <tr><td>Publication</td><td class="m">Immediate</td><td>Outcome appended to the market's permanent record, win or lose.</td></tr>
+        </table>
+        <p>During an open dispute the affected market carries a public <b>UNDER DISPUTE</b> flag. Scores are never silently edited.</p>
+      </section>
+
+      <section class="doc-sec" id="versions">
+        <span class="doc-num">SECTION 07</span>
+        <h2>Version History</h2>
+        <p>The methodology is versioned. Score changes caused by methodology changes are labeled as such, never blended into market-driven movement.</p>
+        <div>
+          <div class="vrow"><span class="v">v3.2</span><div><b>Reserve attestation weighting</b><p>Attestation staleness penalty raised to 12 points. Oracle dependency penalty introduced. Dispute window formalized at 7 days total.</p></div><span class="d">APR 2026</span></div>
+          <div class="vrow"><span class="v old">v3.1</span><div><b>Sustainability decomposition</b><p>Incentive emissions separated from base yield in Net APY. Emission-cliff detection added to sustainability scoring.</p></div><span class="d">JAN 2026</span></div>
+          <div class="vrow"><span class="v old">v3.0</span><div><b>Evidence trails</b><p>Content-addressed evidence trails introduced. All scores made reproducible from published inputs.</p></div><span class="d">OCT 2025</span></div>
+          <div class="vrow"><span class="v old">v2.4</span><div><b>Cross-chain normalization</b><p>Epoch alignment across 12 chains. Bridge dependency added to counterparty risk.</p></div><span class="d">JUN 2025</span></div>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="changelog" style="padding-bottom:0">
+        <span class="doc-num">SECTION 08</span>
+        <h2>Methodology Changelog</h2>
+        <p>Every change between versions, however small, is recorded. Recent entries:</p>
+        <div>
+          <div class="vrow"><span class="v">v3.2.4</span><div><p>Liquidity stress depth recalibrated for low-float RWA vaults after Q1 redemption data.</p></div><span class="d">MAY 28 2026</span></div>
+          <div class="vrow"><span class="v">v3.2.3</span><div><p>Hyperliquid added to chain coverage; epoch alignment verified across 90-day backfill.</p></div><span class="d">MAY 12 2026</span></div>
+          <div class="vrow"><span class="v">v3.2.2</span><div><p>Attestation freshness clock changed from publication time to custodian signature time.</p></div><span class="d">APR 30 2026</span></div>
+          <div class="vrow"><span class="v">v3.2.1</span><div><p>Dispute filing endpoint published; historical disputes migrated to permanent record.</p></div><span class="d">APR 18 2026</span></div>
+        </div>
+        <p style="margin-top:36px"><a href="governance.html" class="link-arrow">Methodology changes are ratified through governance <span>→</span></a></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+/* verification pipeline */
+const STEPS=[
+ ['Resolve','Source resolution','Every yield-bearing position is resolved to identifiable smart contracts. Unresolvable sources never enter the index.'],
+ ['Reproduce','Payout reproduction','Historical distributions are recomputed from chain state — minimum 90 days for listing, 365 for scores above 90.'],
+ ['Attest','Reserve attestation','Offchain collateral is matched against current third-party attestations, reconciled to onchain supply.'],
+ ['Decompose','Rate decomposition','Advertised APY is split into base yield, emissions, and fee drag. Only the reproducible component becomes Net APY.'],
+ ['Score','Trust score issued','The market enters the index with a 0–100 score, evidence trail attached, recomputed every 4-hour epoch.']
+];
+pipeSteps.innerHTML=STEPS.map((s,i)=>`<button class="pipe-step" data-i="${i}"><i></i><b>${s[0]}</b></button>`).join('');
+const pSteps=[...document.querySelectorAll('.pipe-step')];
+let pi=0,pAuto;
+function setPipe(i){pi=i;
+ pSteps.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('done',j<i)});
+ pipeFill.style.width=(i/(STEPS.length-1)*100)+'%';
+ pipeDetail.innerHTML=`<small>STAGE 0${i+1} / 05</small><b>${STEPS[i][1]}</b><p>${STEPS[i][2]}</p>`;}
+pSteps.forEach(s=>s.onclick=()=>{setPipe(+s.dataset.i);clearInterval(pAuto);pAuto=setInterval(()=>setPipe((pi+1)%5),4000)});
+setPipe(0);pAuto=setInterval(()=>setPipe((pi+1)%5),4000);
+
+/* weight visualization */
+const W=[
+ ['Yield sustainability',30,'#A6ED45','Share of yield from organic sources vs. emissions, and its <b>decay trajectory</b> over the trailing 90 days. The heaviest weight — a yield that cannot persist cannot be trusted.'],
+ ['Evidence depth',25,'#8FD93B','Completeness and freshness of the <b>evidence trail</b>: contracts, payout reconstructions, attestations.'],
+ ['Counterparty risk',20,'#79C432','Custodian, oracle, and bridge dependencies; <b>concentration of admin keys</b>.'],
+ ['Operational history',15,'#63AF29','Missed epochs, depegs, pauses, and parameter changes across the <b>full record</b>.'],
+ ['Transparency',10,'#4E9A21','Public disclosures, audit cadence, <b>responsiveness</b> to verification requests.']
+];
+wbar.innerHTML=W.map((w,i)=>`<div class="wviz-seg" data-i="${i}" style="width:${w[1]}%;background:${w[2]}"><span>${w[1]}%</span></div>`).join('');
+const segs=[...document.querySelectorAll('.wviz-seg')];
+function setW(i){segs.forEach((s,j)=>s.classList.toggle('on',j===i));
+ wdetail.innerHTML=`<b>${W[i][0]} — ${W[i][1]}%.</b> ${W[i][3]}`;}
+segs.forEach(s=>{s.onmouseenter=()=>setW(+s.dataset.i);s.onclick=()=>setW(+s.dataset.i)});
+setW(0);
+</script>
+</body>
+</html>

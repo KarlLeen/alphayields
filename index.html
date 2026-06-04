@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlphaYields — Verified Yield</title>
+<meta name="description" content="The intelligence layer for onchain yield. Verified, scored, monitored.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:170px;position:relative}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-bg::before{content:"";position:absolute;width:1400px;height:1400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(166,237,69,.06) 0%,transparent 60%);top:-560px;right:-360px}
+.hero-mark{position:absolute;top:8%;right:-6%;width:min(46vw,640px);opacity:.05;
+  filter:grayscale(1) brightness(3);pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(3deg) translateY(-30px)}}
+.hero-top{padding-bottom:clamp(64px,8vh,104px)}
+.hero-kick{margin-bottom:36px}
+.hero h1{margin-bottom:34px}
+.hero-sub{max-width:34ch;margin-bottom:52px}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+.hero .term{border-radius:24px 24px 0 0;border-bottom:none;margin-top:clamp(72px,10vh,120px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 -1px 0 rgba(166,237,69,.18) inset,
+  0 -90px 200px -80px rgba(166,237,69,.13),0 40px 120px -20px rgba(0,0,0,.7)}
+.feat{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:clamp(56px,7vw,130px);align-items:start}
+.feat-nav{position:sticky;top:140px}
+.feat-item{display:block;width:100%;text-align:left;padding:32px 0;border-top:1px solid var(--line);transition:.3s}
+.feat-item:last-child{border-bottom:1px solid var(--line)}
+.feat-item h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,32px);letter-spacing:-.015em;
+  color:var(--text-faint);transition:color .4s,transform .4s var(--ease);display:flex;align-items:baseline;gap:18px}
+.feat-item h3 .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;opacity:.65}
+.feat-item p{font-size:15px;color:var(--text-dim);max-width:40ch;line-height:1.65;
+  max-height:0;overflow:hidden;opacity:0;transition:max-height .55s var(--ease),opacity .45s,margin .55s var(--ease)}
+.feat-item.on h3{color:var(--text);transform:translateX(6px)}
+.feat-item.on h3 .n{color:var(--green)}
+.feat-item.on p{max-height:130px;opacity:1;margin-top:14px}
+.feat-stage{position:relative;min-height:560px}
+.feat-card{position:absolute;inset:0;border-radius:20px;overflow:hidden;
+  background:linear-gradient(170deg,#191A1E,var(--dark-3));border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);opacity:0;transform:translateY(24px) scale(.985);
+  transition:opacity .65s var(--ease),transform .65s var(--ease);pointer-events:none}
+.feat-card.on{opacity:1;transform:none;pointer-events:auto}
+.fc-pad{padding:clamp(28px,3.5vw,44px);height:100%;display:flex;flex-direction:column;gap:26px}
+.fc-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--text-faint);
+  display:flex;justify-content:space-between;text-transform:uppercase}
+.fc-head b{color:var(--text);font-weight:500}
+.fc-head .g{color:var(--green)}
+.fc-search{display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:13px;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,.02);
+  font-family:var(--mono);font-size:13.5px;color:var(--text-dim)}
+.fc-search .cursor{width:7px;height:17px;background:var(--green);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.fc-list{display:flex;flex-direction:column;flex:1;justify-content:center}
+.fc-result{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:22px 4px;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.fc-result:last-child{border-bottom:none}
+.fc-result:hover{padding-left:12px}
+.fc-result b{font-size:16px;font-weight:600;letter-spacing:-.01em;display:block}
+.fc-result small{font-family:var(--mono);font-size:10px;color:var(--text-faint);display:block;margin-top:5px;letter-spacing:.12em}
+.fc-result .apy{font-family:var(--mono);font-size:19px;font-weight:300;color:var(--green)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}
+.cmp-col{border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;
+  background:rgba(255,255,255,.012)}
+.cmp-col.win{border-color:var(--green-22);background:var(--green-06)}
+.cmp-head{font-size:15.5px;font-weight:600;padding-bottom:18px;letter-spacing:-.01em}
+.cmp-head small{font-family:var(--mono);font-size:9.5px;color:var(--text-faint);display:block;margin-top:5px;letter-spacing:.14em;font-weight:400}
+.cmp-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;
+  color:var(--text-dim);padding:13px 0;border-top:1px solid var(--line)}
+.cmp-row b{color:var(--text);font-weight:400}
+.cmp-row .g{color:var(--green)}
+.cmp-verdict{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.vrf{display:flex;flex-direction:column;flex:1;justify-content:center}
+.vrf-step{display:flex;align-items:center;gap:20px;padding:21px 4px;border-bottom:1px solid var(--line);
+  opacity:.3;transition:opacity .5s}
+.vrf-step:last-child{border-bottom:none}
+.vrf-step.done{opacity:1}
+.vrf-check{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-strong);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:.45s}
+.vrf-step.done .vrf-check{border-color:var(--green);background:var(--green-06)}
+.vrf-check svg{width:12px;height:12px;stroke:var(--green);fill:none;stroke-width:2.4;opacity:0;transition:.3s .1s}
+.vrf-step.done .vrf-check svg{opacity:1}
+.vrf-step b{font-size:15px;font-weight:600;display:block;letter-spacing:-.01em}
+.vrf-step small{font-family:var(--mono);font-size:10.5px;color:var(--text-faint);letter-spacing:.1em;margin-top:4px;display:block}
+.vrf-step .t{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--text-faint)}
+.mon{flex:1;display:flex;flex-direction:column;gap:18px}
+.mon-chart{flex:1;border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden;
+  background:rgba(255,255,255,.01);min-height:220px}
+.mon-chart svg{position:absolute;inset:0;width:100%;height:100%}
+.mon-alert{display:flex;align-items:center;gap:15px;padding:18px 22px;border-radius:13px;
+  border:1px solid var(--green-22);background:var(--green-06)}
+.mon-alert i{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2s infinite}
+.mon-alert b{font-size:14px;font-weight:600;display:block}
+.mon-alert small{font-family:var(--mono);font-size:10.5px;color:var(--text-dim);letter-spacing:.06em;margin-top:3px;display:block}
+.why-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(64px,8vw,150px);align-items:center}
+.why-stat{font-family:var(--serif);font-size:clamp(120px,15vw,220px);line-height:.85;letter-spacing:-.05em;font-weight:300}
+.why-stat sup{font-size:.32em;vertical-align:super;color:var(--green-dim)}
+.why-caption{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-faint);margin-top:32px;max-width:32ch;line-height:1.9}
+.why-right .eyebrow{margin-bottom:26px;display:inline-flex}
+.why-right .h2{margin-bottom:30px}
+.why-right .lede{margin-bottom:44px;max-width:44ch}
+.trust{background:linear-gradient(180deg,var(--ink),var(--dark-3) 55%,var(--ink))}
+.trust-foot{margin-top:clamp(52px,7vh,80px);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.trust-foot p{font-size:14.5px;color:var(--text-faint);max-width:54ch}
+.cov{border-top:1px solid var(--line)}
+.cov-row{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.cov-item{flex:1 1 20%;min-width:200px;padding:clamp(36px,5vh,52px) clamp(24px,3vw,44px);
+  border-right:1px solid var(--line);transition:background .35s;position:relative;overflow:hidden}
+.cov-item:last-child{border-right:none}
+.cov-item::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green);
+  transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.cov-item:hover::after{transform:scaleX(1)}
+.cov-item:hover{background:rgba(255,255,255,.018)}
+.cov-item b{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2vw,26px);letter-spacing:-.015em;display:block}
+.cov-item small{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--text-faint);text-transform:uppercase;margin-top:10px;display:block}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;
+  margin-bottom:clamp(56px,8vh,90px)}
+@media(max-width:1080px){
+  .feat{grid-template-columns:1fr}.feat-nav{position:static}
+  .why-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .hero-ctas .btn{flex:1;justify-content:center}
+  .cmp{grid-template-columns:1fr}
+  .cov-item{flex-basis:50%;min-width:0;padding:28px 22px}
+  .hero-mark{display:none}
+}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('')</script>
+
+<header class="hero" id="top">
+  <div class="hero-bg"><img class="hero-mark" src="assets/logo.png" alt=""></div>
+  <div class="wrap hero-top">
+    <div class="hero-kick rv in" style="transition-delay:.05s"><span class="eyebrow">Verification · Scoring · Surveillance</span></div>
+    <h1 class="display">
+      <span class="line-mask lm-1"><span>Verified</span></span>
+      <span class="line-mask lm-2"><span><em>yield.</em></span></span>
+    </h1>
+    <p class="lede hero-sub rv in" style="transition-delay:.45s">The intelligence layer for onchain yield.</p>
+    <div class="hero-ctas rv in" style="transition-delay:.58s">
+      <a href="directory.html" class="btn btn-primary btn-lg">Launch App <span class="arr">→</span></a>
+      <a href="methodology.html" class="btn btn-ghost btn-lg">Read Methodology</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="term rv" id="app">
+      <div class="term-bar">
+        <div class="l">ALPHAYIELDS <b>TERMINAL</b> — VERIFIED MARKETS</div>
+        <div class="term-live"><i></i> LIVE · METHODOLOGY v3.2</div>
+      </div>
+      <div class="term-rows" id="termRows"></div>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="band-grid wrap" style="padding:0">
+    <div class="band-cell rv"><div class="n" data-count="2840">0</div><div class="k">Verified markets</div></div>
+    <div class="band-cell rv rv-d1"><div class="n"><span data-count="41" data-dec="1">0</span><i>$B</i></div><div class="k">TVL under surveillance</div></div>
+    <div class="band-cell rv rv-d2"><div class="n"><span data-count="14">0</span><i>min</i></div><div class="k">Avg. anomaly detection lead</div></div>
+    <div class="band-cell rv rv-d3"><div class="n" data-count="12">0</div><div class="k">Chains covered</div></div>
+  </div>
+</div>
+
+<section class="sec" id="product">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Product</span>
+      <h2 class="h2">One platform.<br>Every <em>verified</em> rate.</h2>
+    </div>
+    <div class="feat">
+      <div class="feat-nav rv">
+        <button class="feat-item on" data-f="0">
+          <h3><span class="n">01</span> Discover</h3>
+          <p>Search every yield source onchain. Filtered to what's real — no inflated APYs, no unverifiable claims.</p>
+        </button>
+        <button class="feat-item" data-f="1">
+          <h3><span class="n">02</span> Compare</h3>
+          <p>Risk-adjusted, side by side. Net yield after fees, incentive decay, and counterparty exposure.</p>
+        </button>
+        <button class="feat-item" data-f="2">
+          <h3><span class="n">03</span> Verify</h3>
+          <p>Every rate traced to onchain evidence. Source contracts, payout history, and reserve attestations.</p>
+        </button>
+        <button class="feat-item" data-f="3">
+          <h3><span class="n">04</span> Monitor</h3>
+          <p>Continuous surveillance after you allocate. Deviation alerts the moment a yield stops behaving.</p>
+        </button>
+      </div>
+      <div class="feat-stage rv rv-d2" id="featStage">
+        <div class="feat-card on"><div class="fc-pad">
+          <div class="fc-head"><span><b>Discover</b> — Verified sources only</span><span class="g">312 matches</span></div>
+          <div class="fc-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+            stablecoin yield, low risk, &gt;$100M TVL<span class="cursor"></span>
+          </div>
+          <div class="fc-list">
+            <div class="fc-result"><div><b>sUSDe Staking</b><small>ETHENA · ETHEREUM · SCORE 91</small></div><span class="apy">12.4%</span></div>
+            <div class="fc-result"><div><b>USDC Lending</b><small>AAVE V3 · BASE · SCORE 94</small></div><span class="apy">7.9%</span></div>
+            <div class="fc-result"><div><b>T-Bill Vault</b><small>OPENEDEN · ETHEREUM · SCORE 97</small></div><span class="apy">5.1%</span></div>
+          </div>
+        </div></div>
+        <div class="feat-card"><div class="fc-pad">
+          <div class="fc-head"><span><b>Compare</b> — Risk-adjusted</span><span>sUSDe / USDC · AAVE</span></div>
+          <div class="cmp">
+            <div class="cmp-col win">
+              <div class="cmp-head">sUSDe<small>ETHENA · ETHEREUM</small></div>
+              <div class="cmp-row"><span>Net APY</span><b class="g">12.4%</b></div>
+              <div class="cmp-row"><span>30d volatility</span><b>±1.8%</b></div>
+              <div class="cmp-row"><span>Trust score</span><b class="g">91</b></div>
+              <div class="cmp-row"><span>Evidence depth</span><b>Full</b></div>
+              <div class="cmp-verdict">▲ Higher risk-adjusted return</div>
+            </div>
+            <div class="cmp-col">
+              <div class="cmp-head">USDC · Aave<small>AAVE V3 · BASE</small></div>
+              <div class="cmp-row"><span>Net APY</span><b>7.9%</b></div>
+              <div class="cmp-row"><span>30d volatility</span><b>±0.4%</b></div>
+              <div class="cmp-row"><span>Trust score</span><b>94</b></div>
+              <div class="cmp-row"><span>Evidence depth</span><b>Full</b></div>
+              <div class="cmp-verdict" style="color:var(--text-faint)">— Lower variance profile</div>
+            </div>
+          </div>
+        </div></div>
+        <div class="feat-card"><div class="fc-pad">
+          <div class="fc-head"><span><b>Verify</b> — Evidence trail</span><span class="g">Reproducible</span></div>
+          <div class="vrf" id="vrf">
+            <div class="vrf-step"><div class="vrf-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div><b>Source contracts resolved</b><small>0x9D39…fb2 · 4 CONTRACTS</small></div><span class="t">0.4s</span></div>
+            <div class="vrf-step"><div class="vrf-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div><b>Payout history validated</b><small>365 DAYS · 0 MISSED EPOCHS</small></div><span class="t">1.1s</span></div>
+            <div class="vrf-step"><div class="vrf-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div><b>Reserve attestation matched</b><small>CUSTODIAN PROOF · CURRENT</small></div><span class="t">1.8s</span></div>
+            <div class="vrf-step"><div class="vrf-check"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><div><b>Trust score issued</b><small>SCORE 91 · METHODOLOGY v3.2</small></div><span class="t">2.2s</span></div>
+          </div>
+        </div></div>
+        <div class="feat-card"><div class="fc-pad">
+          <div class="fc-head"><span><b>Monitor</b> — Live surveillance</span><span class="g">2,840 markets · 24/7</span></div>
+          <div class="mon">
+            <div class="mon-chart">
+              <svg viewBox="0 0 600 220" preserveAspectRatio="none">
+                <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#A6ED45" stop-opacity=".2"/>
+                  <stop offset="1" stop-color="#A6ED45" stop-opacity="0"/>
+                </linearGradient></defs>
+                <path d="M0,150 C60,140 90,148 140,138 C200,126 240,142 300,128 C350,116 390,130 440,110 C490,92 540,104 600,88 L600,220 L0,220 Z" fill="url(#mg)"/>
+                <path d="M0,150 C60,140 90,148 140,138 C200,126 240,142 300,128 C350,116 390,130 440,110 C490,92 540,104 600,88" fill="none" stroke="#A6ED45" stroke-width="2"/>
+                <line x1="0" y1="60" x2="600" y2="60" stroke="rgba(243,243,239,.08)" stroke-dasharray="4 6"/>
+                <text x="14" y="48" fill="rgba(243,243,239,.32)" font-size="11" font-family="monospace">DEVIATION THRESHOLD</text>
+                <circle cx="600" cy="88" r="4" fill="#A6ED45"><animate attributeName="opacity" values="1;.4;1" dur="1.8s" repeatCount="indefinite"/></circle>
+              </svg>
+            </div>
+            <div class="mon-alert"><i></i>
+              <div><b>All markets within expected bands</b><small>LAST ANOMALY FLAGGED 14 MIN BEFORE PUBLIC DISCLOSURE</small></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="why">
+  <div class="wrap sec">
+    <div class="why-grid">
+      <div class="rv">
+        <div class="why-stat"><span data-count="68">0</span><sup>%</sup></div>
+        <p class="why-caption">of advertised onchain APYs deviate from realized yield within 30 days — AlphaYields Research, 2026</p>
+      </div>
+      <div class="why-right rv rv-d2">
+        <span class="eyebrow ink">Why AlphaYields</span>
+        <h2 class="h2 on-paper">The number on the screen is not the <em>yield.</em></h2>
+        <p class="lede on-paper">Headline APYs are marketing. Realized yield — after decay, fees, and risk — is the truth. We measure the truth.</p>
+        <div>
+          <div class="kv ink"><span class="k">Problem</span><p>Yield data onchain is <b>self-reported and unaudited</b>. Anyone can print a number.</p></div>
+          <div class="kv ink"><span class="k">Approach</span><p>Every rate traced to <b>onchain evidence</b> — contracts, payouts, reserves.</p></div>
+          <div class="kv ink"><span class="k">Result</span><p>A single standard: <b>verified yield</b> you can allocate against.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust sec" id="verification">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">The Verification Layer</span>
+      <h2 class="h2">Trust, as <em>infrastructure.</em></h2>
+    </div>
+    <div class="t-rows rv rv-d1">
+      <div class="t-row"><span class="num">01</span><h3>Verified</h3>
+        <p>Rates confirmed against source contracts and payout history. No self-reported data enters the index.</p></div>
+      <div class="t-row"><span class="num">02</span><h3>Scored</h3>
+        <p>A 0–100 trust score weighing sustainability, counterparty risk, and evidence depth. Versioned and public.</p></div>
+      <div class="t-row"><span class="num">03</span><h3>Monitored</h3>
+        <p>Continuous surveillance across every listed market. Deviations flagged in minutes, not news cycles.</p></div>
+      <div class="t-row"><span class="num">04</span><h3>Evidence-backed</h3>
+        <p>Every score links to its evidence trail. Reproducible by anyone, disputable by anyone.</p></div>
+    </div>
+    <div class="trust-foot rv rv-d2">
+      <p>The full framework — risk model, scoring weights, version history, and governance — lives in the methodology.</p>
+      <a href="methodology.html" class="link-arrow">Read the methodology <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="integrations" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Coverage</span>
+      <h2 class="h2">Everywhere yield <em>lives.</em></h2>
+    </div>
+  </div>
+  <div class="cov rv rv-d1" id="cov"></div>
+</section>
+
+<section class="paper" id="research">
+  <div class="wrap sec">
+    <div class="res-head rv">
+      <div>
+        <span class="eyebrow ink" style="margin-bottom:26px;display:inline-flex">Research</span>
+        <h2 class="h2 on-paper">What the data <em>says.</em></h2>
+      </div>
+      <a href="research.html" class="link-arrow ink" style="margin-bottom:12px">All research <span>→</span></a>
+    </div>
+    <div class="res-index">
+      <a href="research.html" class="res-row rv">
+        <span class="tag">State of Yield<br>Q2 2026</span>
+        <h3>The Realized Yield Gap<small>Measuring the spread between advertised and delivered APY across 2,800 markets.</small></h3>
+        <span class="meta">28 PAGES<br>MAY 2026<br><span class="go">→</span></span>
+      </a>
+      <a href="research.html" class="res-row rv rv-d1">
+        <span class="tag">Protocol<br>Review</span>
+        <h3>Stablecoin Yield After the Incentive Era<small>What survives when emissions stop. Sustainability scoring across major stablecoin venues.</small></h3>
+        <span class="meta">19 PAGES<br>APR 2026<br><span class="go">→</span></span>
+      </a>
+      <a href="research.html" class="res-row rv rv-d2">
+        <span class="tag">Methodology<br>Note</span>
+        <h3>Trust Scores v3.2: What Changed<small>Reserve attestation weighting, oracle dependency penalties, and the new dispute window.</small></h3>
+        <span class="meta">11 PAGES<br>APR 2026<br><span class="go">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rv">
+    <span class="eyebrow" style="justify-content:center;display:inline-flex">AlphaYields</span>
+    <h2 class="display">Allocate with <em>evidence.</em></h2>
+    <p class="lede">The industry standard for verified onchain yield starts here.</p>
+    <div class="final-ctas">
+      <a href="directory.html" class="btn btn-primary btn-lg">Launch App <span class="arr">→</span></a>
+      <a href="methodology.html" class="btn btn-ghost btn-lg">Read Methodology</a>
+    </div>
+  </div>
+</section>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+const MARKETS=[
+  {name:'sUSDe Staking',src:'ETHENA · ETHEREUM',apy:'12.4%',tvl:'$3.41B',score:91},
+  {name:'USDC Lending',src:'AAVE V3 · BASE',apy:'7.9%',tvl:'$1.86B',score:94},
+  {name:'T-Bill Vault',src:'OPENEDEN · ETHEREUM',apy:'5.1%',tvl:'$612M',score:97}
+];
+document.getElementById('termRows').innerHTML=MARKETS.map(m=>`
+  <div class="trow">
+    <div class="trow-name"><b>${m.name}</b><small>${m.src}</small></div>
+    <div class="trow-apy">${m.apy}<small>NET APY</small></div>
+    <div class="trow-tvl">${m.tvl}<small>TVL</small></div>
+    <div class="trow-score">${ringHTML(m.score)}<small>TRUST SCORE<b>VERIFIED</b></small></div>
+  </div>`).join('');
+const COV=[['Ethereum','Chain'],['Solana','Chain'],['Base','Chain'],['Arbitrum','Chain'],['Hyperliquid','Chain'],
+  ['Aave','Protocol'],['Ethena','Protocol'],['Pendle','Protocol'],['OpenEden','RWA Partner'],['Chainlink','Oracle']];
+document.getElementById('cov').innerHTML=
+  '<div class="cov-row">'+COV.slice(0,5).map(([n,t])=>`<div class="cov-item"><b>${n}</b><small>${t}</small></div>`).join('')+'</div>'+
+  '<div class="cov-row">'+COV.slice(5).map(([n,t])=>`<div class="cov-item"><b>${n}</b><small>${t}</small></div>`).join('')+'</div>';
+/* feature switcher */
+const items=[...document.querySelectorAll('.feat-item')],cards=[...document.querySelectorAll('.feat-card')];
+let cur=0,auto;
+function show(i){cur=i;
+  items.forEach((it,j)=>it.classList.toggle('on',j===i));
+  cards.forEach((c,j)=>c.classList.toggle('on',j===i));
+  if(i===2)runVerify();}
+items.forEach((it,i)=>it.addEventListener('click',()=>{show(i);restart();}));
+function restart(){clearInterval(auto);auto=setInterval(()=>show((cur+1)%4),7000);}
+restart();
+new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?restart():clearInterval(auto)}),{threshold:.2})
+  .observe(document.getElementById('featStage'));
+function runVerify(){
+  const steps=[...document.querySelectorAll('#vrf .vrf-step')];
+  steps.forEach(s=>s.classList.remove('done'));
+  steps.forEach((s,i)=>setTimeout(()=>s.classList.add('done'),350+i*520));
+}
+</script>
+</body>
+</html>

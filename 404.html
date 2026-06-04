@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+.nf{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.nf::before{content:"";position:absolute;width:1200px;height:1200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(166,237,69,.06) 0%,transparent 60%);top:-480px;right:-340px;pointer-events:none}
+.nf-code{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--green);margin-bottom:30px}
+.nf h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,132px);letter-spacing:-.028em;line-height:.98;margin-bottom:30px}
+.nf h1 em{color:var(--green)}
+.nf .lede{max-width:42ch;margin-bottom:52px}
+.nf-links{display:flex;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('')</script>
+
+<section class="nf">
+  <div class="wrap">
+    <div class="nf-code rv in">ERROR 404 · UNRESOLVABLE SOURCE</div>
+    <h1 class="rv in" style="transition-delay:.1s">This page failed <em>verification.</em></h1>
+    <p class="lede rv in" style="transition-delay:.2s">The route you requested can't be reproduced from any known evidence. Like an unverifiable yield, it doesn't enter the index.</p>
+    <div class="nf-links rv in" style="transition-delay:.3s">
+      <a href="index.html" class="btn btn-primary btn-lg">Back to home <span class="arr">→</span></a>
+      <a href="directory.html" class="btn btn-ghost btn-lg">Open the Directory</a>
+    </div>
+  </div>
+</section>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+</body>
+</html>

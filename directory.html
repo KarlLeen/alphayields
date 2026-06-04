@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yield Directory — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+/* market intelligence strip */
+.intel{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:clamp(36px,5vh,56px)}
+.intel>div{background:var(--dark-3);padding:24px 26px;transition:background .3s}
+.intel>div:hover{background:var(--dark-2)}
+.intel .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint)}
+.intel .v{font-family:var(--mono);font-size:22px;font-weight:300;margin-top:10px;display:flex;align-items:baseline;gap:10px}
+.intel .delta{font-size:11px;color:var(--green)}
+.intel .delta.down{color:var(--text-faint)}
+/* saved views */
+.views{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.views button{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:10px 18px;border-radius:99px;border:1px solid var(--line-strong);color:var(--text-dim);transition:.3s}
+.views button:hover{border-color:rgba(243,243,239,.3);color:var(--text)}
+.views button.on{border-color:var(--green-22);background:var(--green-06);color:var(--green)}
+/* view toggle + watchlist */
+.vtog{display:flex;gap:0;border:1px solid var(--line-strong);border-radius:11px;overflow:hidden}
+.vtog button{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  padding:11px 18px;color:var(--text-faint);transition:.3s}
+.vtog button.on{background:var(--green-06);color:var(--green)}
+.star{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:.25s;flex-shrink:0}
+.star svg{width:15px;height:15px;fill:none;stroke:var(--text-faint);stroke-width:1.6;transition:.25s}
+.star:hover svg{stroke:var(--text)}
+.star.on svg{fill:var(--green);stroke:var(--green)}
+/* grid view */
+.gview{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:clamp(24px,3.5vw,48px)}
+.gcard{border:1px solid var(--line);border-radius:18px;padding:26px 28px;background:rgba(255,255,255,.012);
+  cursor:pointer;transition:border-color .35s,transform .35s var(--ease),background .35s;position:relative}
+.gcard:hover{border-color:var(--green-22);transform:translateY(-3px);background:rgba(166,237,69,.025)}
+.gcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px}
+.gcard b{font-size:17px;font-weight:600;letter-spacing:-.015em;display:block}
+.gcard small{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--text-faint);margin-top:6px;display:block}
+.gcard .apy{font-family:var(--mono);font-size:26px;font-weight:300;margin:6px 0 18px}
+.gcard .apy i{font-size:10px;letter-spacing:.14em;color:var(--text-faint);display:block;margin-top:6px}
+.gcard .gfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+.gcard .gband{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--green)}
+@media(max-width:1080px){.gview{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.gview{grid-template-columns:1fr}}
+/* table */
+.dir-trow{grid-template-columns:24px minmax(0,2fr) .9fr .8fr .9fr .8fr .9fr;cursor:pointer;padding:26px 0}
+.dhead{display:grid;grid-template-columns:24px minmax(0,2fr) .9fr .8fr .9fr .8fr .9fr;gap:28px;
+  padding:16px 0;border-bottom:1px solid var(--line-strong);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint)}
+.dhead span{cursor:pointer;transition:color .25s;user-select:none}
+.dhead span:hover,.dhead span.on{color:var(--green)}
+.spark{width:100%;max-width:110px;height:30px}
+.spark path{fill:none;stroke:var(--green);stroke-width:1.5;opacity:.85}
+.spark .a{fill:url(#sg);stroke:none;opacity:.5}
+.risk{display:flex;gap:3px;align-items:center}
+.risk i{width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.1)}
+.risk i.f{background:var(--green)}
+.risk.mid i.f{background:#D8E45A}
+.risk.high i.f{background:#E4A65A}
+.risk span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--text-faint);margin-left:8px;text-transform:uppercase}
+.cmp-check{width:17px;height:17px;border:1px solid var(--line-strong);border-radius:5px;transition:.25s;flex-shrink:0}
+.trow:hover .cmp-check{border-color:rgba(243,243,239,.35)}
+.cmp-check.sel{background:var(--green);border-color:var(--green)}
+/* compare drawer */
+.cmpbar{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);z-index:500;
+  display:flex;align-items:center;gap:22px;padding:16px 16px 16px 28px;border-radius:16px;
+  background:rgba(18,19,22,.96);border:1px solid var(--line-strong);backdrop-filter:blur(20px);
+  box-shadow:0 24px 80px rgba(0,0,0,.6);transition:transform .45s var(--ease)}
+.cmpbar.up{transform:translate(-50%,0)}
+.cmpbar .t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--text-dim);text-transform:uppercase}
+.cmpbar .t b{color:var(--green);font-weight:400}
+.cmpover{position:fixed;inset:0;z-index:600;background:rgba(12,13,15,.88);backdrop-filter:blur(14px);
+  display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
+.cmpover.open{opacity:1;pointer-events:auto}
+.cmpcard{width:min(880px,100%);max-height:88vh;overflow-y:auto;border-radius:22px;background:var(--dark-3);
+  border:1px solid var(--line-strong);padding:clamp(28px,4vw,48px)}
+.cmpgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0;margin-top:30px}
+.cmpgrid>div{padding:15px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--text-dim)}
+.cmpgrid .h{font-family:var(--sans);font-weight:600;font-size:15px;color:var(--text)}
+.cmpgrid .lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-faint);display:flex;align-items:center}
+.cmpgrid .win{color:var(--green)}
+.dir-foot{display:flex;justify-content:space-between;padding:24px clamp(24px,3.5vw,48px);
+  border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;color:var(--text-faint);text-transform:uppercase}
+.dir-foot b{color:var(--green);font-weight:400}
+@media(max-width:1080px){
+  .intel{grid-template-columns:1fr 1fr}
+  .dir-trow,.dhead{grid-template-columns:24px 2fr 1fr auto}
+  .c-tvl,.c-spark,.c-risk{display:none}
+  .cmpgrid{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media(max-width:760px){
+  .dir-trow,.dhead{grid-template-columns:1fr auto;gap:14px}
+  .dir-trow .c-chk,.dhead .c-chk{display:none!important}
+  .dhead span[data-s="apy"],.dhead .c-tvl,.dhead .c-spark,.dhead .c-risk{display:none}
+  .dir-trow .trow-apy{display:none}
+  .trow-score{display:flex}
+  .gview{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('Directory')</script>
+
+<header class="phero" style="padding-bottom:clamp(40px,5vh,60px)">
+  <div class="wrap">
+    <span class="eyebrow rv in">Yield Directory</span>
+    <h1 class="rv in" style="transition-delay:.1s;font-size:clamp(44px,6vw,88px)">Every market. <em>Proven.</em></h1>
+    <p class="lede rv in" style="transition-delay:.2s;max-width:56ch">2,840 verified markets across 12 chains. Search, screen, compare, and open any market for its full evidence record.</p>
+  </div>
+</header>
+
+<section style="padding-bottom:clamp(140px,16vh,200px)">
+  <div class="wrap">
+
+    <!-- Market intelligence -->
+    <div class="intel rv in" style="transition-delay:.28s">
+      <div><div class="k">Verified TVL</div><div class="v">$41.2B <span class="delta">▲ 2.4% 7D</span></div></div>
+      <div><div class="k">Median Net APY · Verified</div><div class="v">6.8% <span class="delta">▲ 12bps 7D</span></div></div>
+      <div><div class="k">Realized Yield Gap · 30D</div><div class="v">241bps <span class="delta down">▼ 9bps 7D</span></div></div>
+      <div><div class="k">Anomalies Flagged · 7D</div><div class="v">17 <span class="delta down">3 OPEN</span></div></div>
+    </div>
+
+    <!-- Saved views -->
+    <div class="views rv in" style="transition-delay:.34s" id="views">
+      <button class="on" data-v="all">All Markets</button>
+      <button data-v="inst">Institutional Grade</button>
+      <button data-v="apy">Highest Net APY</button>
+      <button data-v="rwa">RWA Treasury</button>
+      <button data-v="watch">Watchlist Risk</button>
+      <button data-v="starred">★ My Watchlist</button>
+    </div>
+
+    <div class="dir-controls rv in" style="transition-delay:.38s;margin-bottom:24px">
+      <div class="dir-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+        <input id="q" placeholder="Search markets, protocols, chains…">
+      </div>
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div class="ftabs" id="cat" style="border-bottom:none">
+          <button class="on" data-c="all">All</button>
+          <button data-c="stable">Stablecoin</button>
+          <button data-c="eth">ETH</button>
+          <button data-c="sol">SOL</button>
+          <button data-c="rwa">RWA</button>
+        </div>
+        <div class="vtog" id="vtog">
+          <button class="on" data-vw="table">Table</button>
+          <button data-vw="grid">Grid</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="term rv in" style="transition-delay:.44s">
+      <div class="term-bar">
+        <div class="l">ALPHAYIELDS <b>TERMINAL</b> — DIRECTORY</div>
+        <div class="term-live"><i></i> LIVE · EPOCH 48,211 · v3.2</div>
+      </div>
+      <div style="padding:0 clamp(24px,3.5vw,48px)">
+        <div class="dhead">
+          <span class="c-chk"></span>
+          <span data-s="name">Market</span>
+          <span data-s="apy">Net APY</span>
+          <span class="c-tvl" data-s="tvl">TVL</span>
+          <span class="c-spark">90D Yield</span>
+          <span class="c-risk">Risk</span>
+          <span data-s="score" class="on">Trust Score ↓</span>
+        </div>
+        <div id="rows"></div>
+      </div>
+      <div class="dir-foot"><span id="count"></span><span>VERIFICATION COVERAGE <b>100%</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- compare bar + overlay -->
+<div class="cmpbar" id="cmpbar">
+  <span class="t">COMPARE <b id="cmpn">0</b> / 2 SELECTED</span>
+  <button class="btn btn-primary btn-sm" id="cmpgo">Compare <span class="arr">→</span></button>
+  <button class="btn btn-ghost btn-sm" id="cmpclear">Clear</button>
+</div>
+<div class="cmpover" id="cmpover">
+  <div class="cmpcard">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="eyebrow">Comparison</span>
+      <button class="btn btn-ghost btn-sm" id="cmpclose">Close</button>
+    </div>
+    <div id="cmpbody"></div>
+  </div>
+</div>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+<script>
+const D=[
+ {id:'tbill-vault',n:'T-Bill Vault',s:'OPENEDEN · ETHEREUM',c:'rwa',apy:5.1,tvl:0.612,score:97,band:'INSTITUTIONAL',risk:1,vol:'±0.1%',hist:[4.9,5.0,5.0,5.1,5.1,5.0,5.1,5.1,5.2,5.1,5.1,5.1]},
+ {id:'usdc-aave',n:'USDC Lending',s:'AAVE V3 · BASE',c:'stable',apy:7.9,tvl:1.86,score:94,band:'INSTITUTIONAL',risk:1,vol:'±0.4%',hist:[8.4,8.1,8.3,7.8,7.6,7.9,8.0,7.7,7.8,8.1,7.9,7.9]},
+ {id:'usdt-aave',n:'USDT Lending',s:'AAVE V3 · ETHEREUM',c:'stable',apy:6.8,tvl:2.21,score:93,band:'INSTITUTIONAL',risk:1,vol:'±0.5%',hist:[7.2,7.0,6.6,6.9,7.1,6.8,6.5,6.7,6.9,6.8,6.7,6.8]},
+ {id:'ondo-notes',n:'Treasury Notes',s:'ONDO · ETHEREUM',c:'rwa',apy:4.9,tvl:0.84,score:92,band:'INSTITUTIONAL',risk:1,vol:'±0.1%',hist:[5.1,5.0,5.0,4.9,4.9,5.0,4.9,4.9,4.8,4.9,4.9,4.9]},
+ {id:'susde-staking',n:'sUSDe Staking',s:'ETHENA · ETHEREUM',c:'stable',apy:12.4,tvl:3.41,score:91,band:'INSTITUTIONAL',risk:2,vol:'±1.8%',hist:[10.2,11.4,13.1,12.2,14.0,12.8,11.9,12.6,13.4,12.1,12.9,12.4]},
+ {id:'steth-lido',n:'stETH Staking',s:'LIDO · ETHEREUM',c:'eth',apy:3.4,tvl:21.3,score:90,band:'INSTITUTIONAL',risk:1,vol:'±0.2%',hist:[3.6,3.5,3.5,3.4,3.4,3.5,3.4,3.3,3.4,3.4,3.4,3.4]},
+ {id:'jitosol',n:'JitoSOL Staking',s:'JITO · SOLANA',c:'sol',apy:8.2,tvl:2.94,score:89,band:'VERIFIED',risk:2,vol:'±0.9%',hist:[7.6,7.9,8.4,8.1,8.6,8.2,7.9,8.3,8.5,8.0,8.2,8.2]},
+ {id:'cbeth',n:'cbETH Yield',s:'COINBASE · BASE',c:'eth',apy:3.1,tvl:1.42,score:88,band:'VERIFIED',risk:1,vol:'±0.2%',hist:[3.3,3.2,3.2,3.1,3.1,3.2,3.1,3.0,3.1,3.1,3.1,3.1]},
+ {id:'gho-pool',n:'GHO Stability Pool',s:'AAVE · ETHEREUM',c:'stable',apy:9.6,tvl:0.31,score:84,band:'VERIFIED',risk:2,vol:'±1.1%',hist:[8.8,9.2,10.1,9.4,9.9,9.7,9.2,9.5,10.0,9.4,9.7,9.6]},
+ {id:'msol',n:'mSOL Staking',s:'MARINADE · SOLANA',c:'sol',apy:7.8,tvl:1.12,score:83,band:'VERIFIED',risk:2,vol:'±0.8%',hist:[7.2,7.5,8.0,7.7,8.1,7.8,7.5,7.9,8.0,7.6,7.8,7.8]},
+ {id:'hlp-vault',n:'HLP Vault',s:'HYPERLIQUID · HYPERLIQUID',c:'stable',apy:11.2,tvl:0.52,score:81,band:'VERIFIED',risk:2,vol:'±2.3%',hist:[9.4,10.8,12.6,11.0,13.1,11.8,10.4,11.6,12.2,10.8,11.5,11.2]},
+ {id:'pt-susde',n:'PT-sUSDe Jun26',s:'PENDLE · ARBITRUM',c:'stable',apy:13.8,tvl:0.29,score:78,band:'VERIFIED',risk:2,vol:'±2.0%',hist:[12.1,12.9,14.6,13.4,15.0,14.1,13.0,13.8,14.4,13.2,14.0,13.8]},
+ {id:'weth-covered',n:'wETH Covered Vault',s:'PENDLE · ARBITRUM',c:'eth',apy:15.7,tvl:0.284,score:76,band:'VERIFIED',risk:3,vol:'±3.4%',hist:[13.0,14.4,17.2,15.1,17.8,16.0,14.3,15.6,16.8,14.9,16.1,15.7]},
+ {id:'inf-staking',n:'INF Staking',s:'SANCTUM · SOLANA',c:'sol',apy:9.1,tvl:0.18,score:72,band:'WATCH',risk:3,vol:'±2.8%',hist:[7.8,8.6,10.2,9.0,10.6,9.5,8.4,9.2,10.0,8.8,9.4,9.1]}
+];
+let sort='score',cat='all',view='all',q='',sel=[],vw='table',starred=[];
+try{starred=JSON.parse(localStorage.getItem('ay_watchlist')||'[]')}catch(e){starred=[]}
+function saveStars(){try{localStorage.setItem('ay_watchlist',JSON.stringify(starred))}catch(e){}}
+function toggleStar(id){
+  starred=starred.includes(id)?starred.filter(x=>x!==id):[...starred,id];
+  saveStars();render();
+}
+const STAR=`<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>`;
+const fmtTVL=t=>t>=1?'$'+t.toFixed(2)+'B':'$'+Math.round(t*1000)+'M';
+function spark(h){
+  const min=Math.min(...h),max=Math.max(...h),r=max-min||1;
+  const pts=h.map((v,i)=>[i*(110/(h.length-1)),26-((v-min)/r)*22]);
+  const d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+  return `<svg class="spark" viewBox="0 0 110 30"><path class="a" d="${d} L110,30 L0,30 Z"/><path d="${d}"/></svg>`;
+}
+function riskHTML(r){
+  const lv=['','LOW','MED','ELEV'][r],cls=['','','mid','high'][r];
+  return `<div class="risk ${cls}">${[1,2,3].map(i=>`<i class="${i<=r?'f':''}"></i>`).join('')}<span>${lv}</span></div>`;
+}
+function applyView(list){
+  if(view==='inst')return list.filter(d=>d.score>=90);
+  if(view==='apy')return [...list].sort((a,b)=>b.apy-a.apy).slice(0,8);
+  if(view==='rwa')return list.filter(d=>d.c==='rwa');
+  if(view==='watch')return list.filter(d=>d.risk>=2);
+  if(view==='starred')return list.filter(d=>starred.includes(d.id));
+  return list;
+}
+function render(){
+  let list=D.filter(d=>(cat==='all'||d.c===cat)&&(d.n+' '+d.s).toLowerCase().includes(q));
+  list=applyView(list);
+  if(view!=='apy')list.sort((a,b)=>b[sort]-a[sort]);
+  const rows=document.getElementById('rows');
+  document.querySelector('.dhead').style.display=vw==='table'?'':'none';
+  if(vw==='grid'){
+    rows.innerHTML='<div class="gview" style="padding-left:0;padding-right:0">'+list.map(d=>`
+      <div class="gcard" onclick="location.href='market.html?m=${d.id}'">
+        <div class="top"><div><b>${d.n}</b><small>${d.s}</small></div>
+          <button class="star${starred.includes(d.id)?' on':''}" onclick="event.stopPropagation();toggleStar('${d.id}')">${STAR}</button></div>
+        <div class="apy">${d.apy.toFixed(1)}%<i>NET APY · ${fmtTVL(d.tvl)} TVL</i></div>
+        ${spark(d.hist)}
+        <div class="gfoot"><span class="gband">${d.band}</span>${ringHTML(d.score,44)}</div>
+      </div>`).join('')+'</div>';
+  }else{
+    rows.innerHTML='<svg width="0" height="0"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6ED45" stop-opacity=".18"/><stop offset="1" stop-color="#A6ED45" stop-opacity="0"/></linearGradient></defs></svg>'+
+    list.map(d=>`
+    <div class="trow dir-trow" onclick="location.href='market.html?m=${d.id}'">
+      <div class="c-chk" style="display:flex;flex-direction:column;gap:8px;align-items:center" onclick="event.stopPropagation()">
+        <div class="cmp-check${sel.includes(d.id)?' sel':''}" onclick="toggleSel('${d.id}')"></div>
+        <button class="star${starred.includes(d.id)?' on':''}" style="width:22px;height:22px" onclick="toggleStar('${d.id}')">${STAR}</button>
+      </div>
+      <div class="trow-name"><b>${d.n}</b><small>${d.s}</small></div>
+      <div class="trow-apy">${d.apy.toFixed(1)}%<small>NET APY</small></div>
+      <div class="trow-tvl c-tvl">${fmtTVL(d.tvl)}<small>TVL</small></div>
+      <div class="c-spark">${spark(d.hist)}</div>
+      <div class="c-risk">${riskHTML(d.risk)}</div>
+      <div class="trow-score">${ringHTML(d.score)}<small>TRUST SCORE<b>${d.band}</b></small></div>
+    </div>`).join('');
+  }
+  const lbl=view==='starred'?`${list.length} WATCHLISTED`:`SHOWING ${list.length} OF 2,840 MARKETS`;
+  document.getElementById('count').textContent=lbl;
+  document.querySelectorAll('#rows .ring .p').forEach(c=>requestAnimationFrame(()=>c.style.strokeDashoffset=c.dataset.off));
+}
+function toggleSel(id){
+  sel=sel.includes(id)?sel.filter(x=>x!==id):(sel.length<2?[...sel,id]:[sel[1],id]);
+  document.getElementById('cmpn').textContent=sel.length;
+  document.getElementById('cmpbar').classList.toggle('up',sel.length>0);
+  render();
+}
+document.getElementById('cmpclear').onclick=()=>{sel=[];document.getElementById('cmpbar').classList.remove('up');render()};
+document.getElementById('cmpgo').onclick=()=>{
+  if(sel.length<2)return;
+  const [a,b]=sel.map(id=>D.find(d=>d.id===id));
+  const row=(l,va,vb,wa,wb)=>`<div class="lbl">${l}</div><div class="${wa?'win':''}">${va}</div><div class="${wb?'win':''}">${vb}</div>`;
+  document.getElementById('cmpbody').innerHTML=`<div class="cmpgrid">
+    ${row('Market',`<span class="h">${a.n}</span>`,`<span class="h">${b.n}</span>`)}
+    ${row('Source',a.s,b.s)}
+    ${row('Net APY',a.apy.toFixed(1)+'%',b.apy.toFixed(1)+'%',a.apy>b.apy,b.apy>a.apy)}
+    ${row('Trust Score',a.score,b.score,a.score>b.score,b.score>a.score)}
+    ${row('TVL',fmtTVL(a.tvl),fmtTVL(b.tvl),a.tvl>b.tvl,b.tvl>a.tvl)}
+    ${row('30D Volatility',a.vol,b.vol,a.risk<b.risk,b.risk<a.risk)}
+    ${row('Band',a.band,b.band)}
+    ${row('Risk',['','Low','Medium','Elevated'][a.risk],['','Low','Medium','Elevated'][b.risk],a.risk<b.risk,b.risk<a.risk)}
+  </div>
+  <div style="margin-top:30px;display:flex;gap:14px">
+    <a class="btn btn-primary btn-sm" href="market.html?m=${a.id}">Open ${a.n} <span class="arr">→</span></a>
+    <a class="btn btn-ghost btn-sm" href="market.html?m=${b.id}">Open ${b.n}</a>
+  </div>`;
+  document.getElementById('cmpover').classList.add('open');
+};
+document.getElementById('cmpclose').onclick=()=>document.getElementById('cmpover').classList.remove('open');
+document.getElementById('q').oninput=e=>{q=e.target.value.toLowerCase();render()};
+document.querySelectorAll('#cat button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#cat button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.c;render()});
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#views button').forEach(x=>x.classList.remove('on'));b.classList.add('on');view=b.dataset.v;render()});
+document.querySelectorAll('#vtog button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#vtog button').forEach(x=>x.classList.remove('on'));b.classList.add('on');vw=b.dataset.vw;render()});
+document.querySelectorAll('.dhead span[data-s]').forEach(h=>h.onclick=()=>{
+  document.querySelectorAll('.dhead span').forEach(x=>{x.classList.remove('on');x.textContent=x.textContent.replace(' ↓','')});
+  sort=h.dataset.s;h.classList.add('on');if(sort!=='name')h.textContent+=' ↓';render()});
+render();
+</script>
+</body>
+</html>

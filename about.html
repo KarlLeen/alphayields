@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — AlphaYields</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/animations.css">
+<style>
+.mission{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,50px);line-height:1.18;letter-spacing:-.02em;max-width:24ch;color:var(--ink-strong)}
+.mission em{color:var(--green-dim)}
+.hist{border-top:1px solid var(--line)}
+.hist-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:clamp(28px,5vw,90px);
+  padding:clamp(32px,4.5vh,48px) 0;border-bottom:1px solid var(--line)}
+.hist-row .y{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em;color:var(--green)}
+.hist-row b{font-size:17px;font-weight:600;display:block;margin-bottom:10px;letter-spacing:-.01em}
+.hist-row p{font-size:15px;color:var(--text-dim);line-height:1.7;max-width:62ch}
+</style>
+</head>
+<body>
+<script src="assets/navigation.js"></script>
+<script>chrome('')</script>
+
+<header class="phero">
+  <div class="wrap">
+    <span class="eyebrow rv in">About</span>
+    <h1 class="rv in" style="transition-delay:.1s">Yield needed a <em>referee.</em></h1>
+    <p class="lede rv in" style="transition-delay:.2s">AlphaYields exists because the largest growth market in crypto runs on unaudited numbers. We built the layer that checks them.</p>
+  </div>
+</header>
+
+<section class="paper">
+  <div class="wrap sec">
+    <div class="two-col">
+      <div class="rv">
+        <span class="eyebrow ink" style="margin-bottom:30px;display:inline-flex">Mission</span>
+        <p class="mission">Make every onchain yield <em>provable</em> — so capital can allocate on evidence, not advertising.</p>
+      </div>
+      <div class="rv rv-d2">
+        <div class="kv ink"><span class="k">The problem</span><p>Onchain yield is the only multi-billion-dollar rate market where <b>the published number is set by the seller</b> and checked by no one. Payments have networks. Credit has agencies. Yield has screenshots.</p></div>
+        <div class="kv ink"><span class="k">Our answer</span><p>An independent verification layer: every rate <b>reproduced from chain state</b>, scored against a public methodology, and monitored after publication.</p></div>
+        <div class="kv ink"><span class="k">The future</span><p>A market where "verified" means something — where allocators, protocols, and auditors share <b>one standard of evidence</b>, and unverifiable yield simply doesn't get capital.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">History</span>
+      <h2 class="h2">How we got <em>here.</em></h2>
+    </div>
+    <div class="hist rv rv-d1">
+      <div class="hist-row"><span class="y">2024</span><div><b>The audit that started it</b><p>A manual review of 200 advertised APYs found that two thirds could not be reproduced from chain data. The verification toolchain that produced that finding became the company.</p></div></div>
+      <div class="hist-row"><span class="y">2025</span><div><b>The methodology goes public</b><p>Trust Scores v1 launch with 400 markets. v3.0 introduces content-addressed evidence trails, making every score reproducible by anyone. Coverage reaches 8 chains.</p></div></div>
+      <div class="hist-row"><span class="y">2026</span><div><b>The standard takes hold</b><p>2,840 verified markets across 12 chains. $41B under continuous surveillance. Institutional desks, protocols, and aggregators integrate the score as a listing requirement.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Principles</span>
+      <h2 class="h2" style="font-size:clamp(36px,4.6vw,64px)">What we don't <em>bend.</em></h2>
+    </div>
+    <div class="t-rows rv rv-d1">
+      <div class="t-row"><span class="num">01</span><h3>Evidence over access</h3>
+        <p>No protocol can pay for a listing, a score, or a review. The only way to a higher score is better evidence.</p></div>
+      <div class="t-row"><span class="num">02</span><h3>Public methodology</h3>
+        <p>Every rule that produces a number is published, versioned, and disputable. Authority comes from reproducibility.</p></div>
+      <div class="t-row"><span class="num">03</span><h3>Permanent record</h3>
+        <p>Scores, disputes, incidents, corrections — appended, never erased. The record is the product.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" style="padding-top:clamp(60px,8vh,100px)">
+  <div class="wrap rv">
+    <h2 class="display" style="font-size:clamp(44px,6vw,92px)">Build the <em>standard</em> with us.</h2>
+    <p class="lede">We hire verification engineers, risk analysts, and people who read footnotes.</p>
+    <div class="final-ctas">
+      <a href="institutional.html" class="btn btn-primary btn-lg">Work with us <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<script>footer()</script>
+<script src="assets/app.js"></script>
+<script src="assets/charts.js"></script>
+</body>
+</html>
